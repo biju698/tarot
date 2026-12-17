@@ -234,14 +234,32 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+/* 검수 의견 */
+.fb-mini:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.fb{display:flex;flex-direction:column;gap:8px;padding:24px;font-family:var(--f-ui)}
+.fb h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;margin:0}
+.fb-help{font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.fb-help b{color:var(--brass);font-weight:500}
+.fb label{font-size:.8125rem;color:var(--muted);margin-top:6px}
+.fb select,.fb textarea,.fb input{font:inherit;font-size:1rem;color:var(--text);background:var(--table);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0}
+.fb select:focus,.fb textarea:focus,.fb input:focus{outline:none;border-color:var(--brass)}
+.fb-card{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.fb-card > div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fb .btn{margin-top:10px;align-self:flex-start}
+.fb .note{text-align:left;margin:0}
+#fbOut{font-size:.85rem}
+.fb-mini{margin-top:14px;font-size:.875rem;padding:7px 14px;min-height:44px}
+.item .fb-mini{margin-top:8px}
+nav.top .nav-fb{font:inherit;font-family:var(--f-ui);font-size:.9rem;color:var(--brass);background:none;border:1px solid var(--brass-dim);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
+nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.4</span></small></div>
-    <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a></nav>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.5</span></small></div>
+    <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
   <main>
@@ -307,7 +325,8 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:
 
   <footer>
     타로 리딩은 재미와 자기 성찰을 위한 콘텐츠입니다. 건강·법률·투자 등 중요한 결정은 전문가와 상의하세요.<br>
-    카드 일러스트는 이 사이트를 위해 새로 그린 상징 도안입니다.
+    카드 일러스트는 이 사이트를 위해 새로 그린 상징 도안입니다.<br>
+    <button type="button" class="btn fb-mini" id="fbOpenFoot">검수 의견 보내기</button>
   </footer>
 </div>
 
@@ -323,8 +342,39 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:
         <dt>정방향</dt><dd id="dlgUp"></dd>
         <dt>역방향</dt><dd id="dlgRev"></dd>
       </dl>
+      <button type="button" class="btn fb-mini" id="dlgFeedback">이 카드에 의견 보내기</button>
     </div>
   </div>
+</dialog>
+
+<!-- 검수판: 전문가 의견을 문자 답장용 글로 만들어 복사 (R-17) -->
+<dialog id="fbDlg" aria-labelledby="fbTitle">
+  <button class="dlg-close" id="fbClose" aria-label="닫기">×</button>
+  <form class="fb" id="fbForm" autocomplete="off">
+    <h3 id="fbTitle">검수 의견 보내기</h3>
+    <p class="fb-help">의견을 쓰고 <b>문자용으로 복사</b>를 누른 뒤, 링크를 받은 문자에 답장으로 붙여 넣어 주세요.</p>
+    <label for="fbTarget">어느 부분인가요?</label>
+    <select id="fbTarget">
+      <option value="overall">전체 인상</option>
+      <option value="today">오늘의 카드</option>
+      <option value="flow">리딩 진행 방식 (질문·스프레드·카드 뽑기)</option>
+      <option value="summary">리딩 요약 문장</option>
+      <option value="card">카드 해석 문구</option>
+      <option value="design">디자인·글씨 크기·읽기 편함</option>
+      <option value="etc">기타</option>
+    </select>
+    <div class="fb-card" id="fbCardRow" hidden>
+      <div><label for="fbCard">카드</label><select id="fbCard"></select></div>
+      <div><label for="fbOri">방향</label><select id="fbOri"><option>정방향</option><option>역방향</option><option>둘 다</option></select></div>
+    </div>
+    <label for="fbText">의견</label>
+    <textarea id="fbText" rows="5" maxlength="1000" required placeholder="예) 역방향 해석이 너무 부정적입니다. '정체' 대신 '숨 고르기'로 표현하면 좋겠습니다."></textarea>
+    <label for="fbName">이름 (선택)</label>
+    <input type="text" id="fbName" maxlength="30" placeholder="예) 김OO">
+    <button type="submit" class="btn solid">문자용으로 복사</button>
+    <p class="note" id="fbNote" aria-live="polite"></p>
+    <textarea id="fbOut" rows="7" readonly hidden aria-label="복사할 의견"></textarea>
+  </form>
 </dialog>
 
 <script>
@@ -664,6 +714,7 @@ function renderReading(){
           <h3>${x.c.name} <span class="${x.rev?"tag-rev":""}" style="font-size:.8125rem;font-family:var(--f-ui)">${x.rev?"역방향":"정방향"}</span></h3>
           <div class="kw">${x.c.kw}</div>
           <p>${x.rev?x.c.rev:x.c.up}</p>
+          <button type="button" class="btn fb-mini" data-fb-card="${x.c.id}" data-fb-ori="${x.rev?"역방향":"정방향"}">이 해석에 의견</button>
         </div>
       </div>`).join("")}
     <div class="actions">
@@ -708,6 +759,7 @@ grid.addEventListener("click",e=>{
   $("#dlgTitle").textContent=c.name;
   $("#dlgEn").textContent=c.en+(c.group==="major"?` · 메이저 아르카나 ${ROMAN[c.num]}`:` · ${SUITS[c.group].ko} (${SUITS[c.group].el})`);
   $("#dlgKw").textContent=c.kw;$("#dlgUp").textContent=c.up;$("#dlgRev").textContent=c.rev;
+  $("#dlgFeedback").dataset.id=c.id;
   dlg.showModal();
 });
 $("#dlgClose").addEventListener("click",()=>dlg.close());
@@ -816,11 +868,62 @@ setInterval(()=>{
   const el=$("#todayLeft");if(el)el.textContent=untilMidnightKST();
 },30000);
 
-/* 화면 머리의 검수판 버전 */
+/* ───────── 검수 의견 (R-17) ─────────
+   외부 전문가는 공개 링크로만 보므로 서버 저장 없이, 문자 답장용 글을 만들어 복사한다 */
 const VERSION=$("#ver").textContent;
+const fbDlg=$("#fbDlg");
+const FB_LABEL={overall:"전체 인상",today:"오늘의 카드",flow:"리딩 진행 방식",summary:"리딩 요약 문장",card:"카드 해석 문구",design:"디자인·글씨 크기",etc:"기타"};
+$("#fbCard").innerHTML=DECK.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+function syncFbTarget(){$("#fbCardRow").hidden=$("#fbTarget").value!=="card";}
+function openFeedback(pre={}){
+  $("#fbTarget").value=pre.target||"overall";
+  if(pre.cardId!=null) $("#fbCard").value=String(pre.cardId);
+  if(pre.ori) $("#fbOri").value=pre.ori;
+  syncFbTarget();
+  $("#fbNote").textContent="";$("#fbOut").hidden=true;
+  try{$("#fbName").value=$("#fbName").value||localStorage.getItem("tarot78.fbname")||"";}catch(e){}
+  if(dlg.open) dlg.close();
+  fbDlg.showModal();$("#fbText").focus();
+}
+function feedbackText({target,cardId,ori,text,name}){
+  const lines=[`[78장의 밤 검수 ${VERSION}]`];
+  if(target==="card"){
+    const c=DECK[+cardId];
+    lines.push(`대상: 카드 해석 · ${c.name} · ${ori}`);
+    if(ori!=="역방향") lines.push(`현재 정방향: ${c.up}`);
+    if(ori!=="정방향") lines.push(`현재 역방향: ${c.rev}`);
+  } else lines.push(`대상: ${FB_LABEL[target]}`);
+  lines.push(`의견: ${text.trim()}`);
+  if(name&&name.trim()) lines.push(`보낸 사람: ${name.trim()}`);
+  return lines.join("\n");
+}
+$("#fbTarget").addEventListener("change",syncFbTarget);
+$("#fbOpen").addEventListener("click",()=>openFeedback());
+$("#fbOpenFoot").addEventListener("click",()=>openFeedback());
+$("#fbClose").addEventListener("click",()=>fbDlg.close());
+fbDlg.addEventListener("click",e=>{if(e.target===fbDlg)fbDlg.close();});
+$("#dlgFeedback").addEventListener("click",()=>openFeedback({target:"card",cardId:$("#dlgFeedback").dataset.id,ori:"둘 다"}));
+out.addEventListener("click",e=>{const b=e.target.closest("[data-fb-card]");if(b)openFeedback({target:"card",cardId:b.dataset.fbCard,ori:b.dataset.fbOri});});
+$("#fbForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const text=$("#fbText").value;
+  if(!text.trim()){$("#fbNote").textContent="의견을 적어 주세요.";$("#fbText").focus();return;}
+  const name=$("#fbName").value;
+  try{localStorage.setItem("tarot78.fbname",name.trim());}catch(err){}
+  const txt=feedbackText({target:$("#fbTarget").value,cardId:$("#fbCard").value,ori:$("#fbOri").value,text,name});
+  const fallback=()=>{
+    const o=$("#fbOut");o.value=txt;o.hidden=false;o.focus();o.select();
+    $("#fbNote").textContent="자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 전체 선택 후 복사해 주세요.";
+  };
+  if(!navigator.clipboard){fallback();return;}
+  navigator.clipboard.writeText(txt).then(()=>{
+    $("#fbNote").textContent="복사했습니다. 링크를 받은 문자에 답장으로 붙여 넣어 주세요.";
+    $("#fbText").value="";
+  }).catch(fallback);
+});
 
 /* 자동 시험(tests/scoring.test.js)이 쓰는 창구. 화면 동작에는 영향 없음 */
-window.TarotCore={DECK,SPREADS,SUITS,TIPS,summarize,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
+window.TarotCore={DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
   shuffleDeck,revFlags:()=>revFlags.slice(),
   forceDeck(spec){ // spec = [[카드id, 역방향여부], ...] 를 덱 맨 앞에 놓는다
     const ids=spec.map(x=>x[0]);
