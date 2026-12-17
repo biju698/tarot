@@ -6,6 +6,19 @@
 <title>78장의 밤</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="78장 타로 카드로 보는 무료 타로 리딩. 원카드, 과거·현재·미래, 상황·걸림돌·조언 스프레드와 카드 사전.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="78장의 밤">
+<meta property="og:title" content="78장의 밤 · 무료 타로 리딩">
+<meta property="og:description" content="질문 하나, 카드 몇 장. 오늘의 카드와 78장 카드 사전까지.">
+<meta property="og:url" content="https://biju698.github.io/tarot/">
+<meta property="og:image" content="https://biju698.github.io/tarot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10201f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&family=Song+Myung&display=swap">
@@ -34,24 +47,25 @@ body{
   background:var(--table);
   background-image:radial-gradient(ellipse 90% 60% at 50% 0%, var(--table-2), var(--table) 70%);
   color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.7;
-  min-height:100vh;
+  min-height:100vh;word-break:keep-all;overflow-wrap:break-word;
 }
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
 header.top{padding-block:28px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--f-display);font-size:1.6rem;color:var(--brass);letter-spacing:.02em}
-.brand small{font-family:var(--f-ui);font-size:.75rem;color:var(--muted);letter-spacing:.08em;margin-left:10px}
-nav.top a{font-family:var(--f-ui);font-size:.85rem;color:var(--muted);text-decoration:none;margin-left:16px}
+.brand small{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);letter-spacing:.08em;margin-left:10px}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 8px;margin-left:-10px}
+nav.top a{font-family:var(--f-ui);font-size:.9rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
 nav.top a:hover{color:var(--brass)}
 h1,h2{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0}
 h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.25}
 h2{font-size:1.7rem;color:var(--brass)}
 .lede{color:var(--muted);max-width:60ch;margin:10px 0 0}
-.label{font-family:var(--f-ui);font-size:.72rem;letter-spacing:.12em;color:var(--brass-dim);text-transform:uppercase}
+.label{font-family:var(--f-ui);font-size:.8125rem;letter-spacing:.12em;color:var(--brass-dim);text-transform:uppercase}
 
 /* 질문 패널 */
 .ask{margin-top:26px;display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:end}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field label{font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.field label{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted)}
 input[type=text]{
   font:inherit;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--brass-dim);
   padding:8px 2px;font-size:1.1rem;outline:none;width:100%;
@@ -61,12 +75,13 @@ input::placeholder{color:#6d7a72}
 .spreads{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
 .spreads input{position:absolute;opacity:0;pointer-events:none}
 .spreads label{
-  font-family:var(--f-ui);font-size:.85rem;padding:7px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--muted);
+  font-family:var(--f-ui);font-size:.9rem;padding:7px 16px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--muted);
 }
 .spreads input:checked + label{border-color:var(--brass);color:var(--table);background:var(--brass)}
 .spreads input:focus-visible + label{outline:2px solid var(--brass);outline-offset:2px}
 .opts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;grid-column:1/-1;font-family:var(--f-ui);font-size:.85rem;color:var(--muted)}
-.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.opts label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}
+.opts input[type=checkbox]{width:20px;height:20px}
 .opts input{accent-color:var(--brass)}
 button{font:inherit;cursor:pointer}
 .btn{
@@ -111,7 +126,7 @@ body{overflow-x:clip}
 /* 펼침 자리 */
 .spread{display:flex;justify-content:center;gap:clamp(10px,3vw,36px);margin-top:10px;flex-wrap:wrap}
 .slot{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(96px,27vw,150px)}
-.slot .pos{font-family:var(--f-ui);font-size:.78rem;letter-spacing:.1em;color:var(--brass-dim)}
+.slot .pos{font-family:var(--f-ui);font-size:.8125rem;letter-spacing:.1em;color:var(--brass-dim)}
 .slot .cardbox{width:100%;aspect-ratio:100/170;max-width:100%;perspective:900px}
 .slot .empty{width:100%;height:100%;border:1px dashed var(--line);border-radius:7px}
 .flip{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
@@ -120,7 +135,7 @@ body{overflow-x:clip}
 .flip .face{transform:rotateY(180deg)}
 .flip .face.rev svg{transform:rotate(180deg)}
 .slot .cname{font-family:var(--f-display);font-size:1rem;text-align:center;line-height:1.3;min-height:2.6em}
-.slot .cname em{display:block;font-style:normal;font-family:var(--f-ui);font-size:.72rem;color:var(--muted)}
+.slot .cname em{display:block;font-style:normal;font-family:var(--f-ui);font-size:.8125rem;color:var(--muted)}
 .tag-rev{color:#e09a8f}
 
 /* 해석 */
@@ -133,23 +148,23 @@ body{overflow-x:clip}
 .item .mini{width:72px;aspect-ratio:100/170;border-radius:5px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.4)}
 .item .mini.rev svg{transform:rotate(180deg)}
 .item h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.25rem}
-.item .kw{font-family:var(--f-ui);font-size:.8rem;color:var(--brass);margin:2px 0 6px}
+.item .kw{font-family:var(--f-ui);font-size:.8125rem;color:var(--brass);margin:2px 0 6px}
 .item p{margin:0;min-width:0}
 .item > div{min-width:0}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.note{font-family:var(--f-ui);font-size:.78rem;color:var(--muted);text-align:center}
+.note{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);text-align:center}
 
 /* 카드 사전 */
 section.lib{margin-top:72px;border-top:1px solid var(--line);padding-block:30px 10px}
 .lib-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button{font-family:var(--f-ui);font-size:.82rem;padding:6px 12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px}
+.filters button{font-family:var(--f-ui);font-size:.875rem;padding:6px 14px;min-height:44px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px}
 .filters button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 14px;margin-top:22px}
 .lib-card{background:none;border:0;padding:0;color:inherit;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
 .lib-card .mini{width:100%;aspect-ratio:100/170;border-radius:5px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.4);transition:translate .2s}
 .lib-card:hover .mini{translate:0 -4px}
-.lib-card span{font-family:var(--f-ui);font-size:.78rem;color:var(--muted);line-height:1.35}
+.lib-card span{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);line-height:1.35}
 
 dialog{
   background:var(--table-2);color:var(--text);border:1px solid var(--brass-dim);border-radius:8px;
@@ -159,11 +174,11 @@ dialog::backdrop{background:rgba(5,10,10,.7)}
 .dlg{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:24px}
 .dlg .big{width:150px;aspect-ratio:100/170;border-radius:7px;overflow:hidden}
 .dlg h3{font-family:var(--f-display);font-weight:400;font-size:1.5rem;margin:0}
-.dlg .en{font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.dlg .en{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted)}
 .dlg dl{margin:12px 0 0}
-.dlg dt{font-family:var(--f-ui);font-size:.75rem;letter-spacing:.1em;color:var(--brass);margin-top:12px}
+.dlg dt{font-family:var(--f-ui);font-size:.8125rem;letter-spacing:.1em;color:var(--brass);margin-top:12px}
 .dlg dd{margin:2px 0 0}
-.dlg-close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;padding:6px}
+.dlg-close{position:absolute;top:4px;right:4px;background:none;border:0;color:var(--muted);font-size:1.6rem;line-height:1;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 
 /* 오늘의 카드 */
 .today{margin-top:22px;display:grid;grid-template-columns:132px 1fr;gap:24px;align-items:center;
@@ -171,17 +186,17 @@ dialog::backdrop{background:rgba(5,10,10,.7)}
 .today .cardbox{width:132px;aspect-ratio:100/170;perspective:900px;cursor:pointer}
 .today .cardbox:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:7px}
 .today .meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.today .date{font-family:var(--f-ui);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.today .date{font-family:var(--f-ui);font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .today h2{font-size:1.5rem;margin-top:4px}
-.today h2 .tag-rev,.today h2 .ori{font-family:var(--f-ui);font-size:.8rem;margin-left:6px}
+.today h2 .tag-rev,.today h2 .ori{font-family:var(--f-ui);font-size:.8125rem;margin-left:6px}
 .today h2 .ori{color:var(--muted)}
 .today .kw{font-family:var(--f-ui);font-size:.82rem;color:var(--brass);margin:4px 0 6px}
 .today p{margin:0;max-width:60ch}
 .today .tip{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.95rem}
-.today .tip b{font-family:var(--f-ui);font-size:.75rem;letter-spacing:.08em;color:var(--brass);font-weight:500;margin-right:8px}
-.today .foot{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--f-ui);font-size:.8rem;color:var(--muted)}
+.today .tip b{font-family:var(--f-ui);font-size:.8125rem;letter-spacing:.08em;color:var(--brass);font-weight:500;margin-right:8px}
+.today .foot{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--f-ui);font-size:.8125rem;color:var(--muted)}
 .today p.wait{color:var(--muted)}
-.today .disc{font-family:var(--f-ui);font-size:.75rem;color:var(--muted);margin-top:8px}
+.today .disc{font-family:var(--f-ui);font-size:.875rem;color:var(--muted);margin-top:8px}
 .warn{font-family:var(--f-ui);font-size:.88rem;border:1px solid #a5574f;color:#f0c3bb;background:rgba(125,47,44,.25);border-radius:6px;padding:12px 16px;margin:0}
 @media (max-width:640px){
   .today{grid-template-columns:96px 1fr;gap:16px;padding:16px}
@@ -189,27 +204,8 @@ dialog::backdrop{background:rgba(5,10,10,.7)}
   .today h2{font-size:1.25rem}
 }
 
-/* 검수 의견 */
-body{padding-bottom:72px}
-.fb-fab{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  font-family:var(--f-ui);font-size:.9rem;padding:12px 18px;border-radius:999px;border:0;background:var(--brass);color:var(--table);box-shadow:0 4px 14px rgba(0,0,0,.45)}
-.fb-fab:focus-visible,.fb-mini:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
-.fb{display:flex;flex-direction:column;gap:8px;padding:24px;font-family:var(--f-ui)}
-.fb h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;margin:0}
-.fb-help{font-size:.85rem;color:var(--muted);margin:0 0 6px}
-.fb-help b{color:var(--brass);font-weight:500}
-.fb label{font-size:.8rem;color:var(--muted);margin-top:6px}
-.fb select,.fb textarea,.fb input{font:inherit;font-size:1rem;color:var(--text);background:var(--table);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0}
-.fb select:focus,.fb textarea:focus,.fb input:focus{outline:none;border-color:var(--brass)}
-.fb-card{display:grid;grid-template-columns:1fr 120px;gap:10px}
-.fb-card > div{display:flex;flex-direction:column;gap:4px;min-width:0}
-.fb .btn{margin-top:10px;align-self:flex-start}
-.fb .note{text-align:left;margin:0}
-#fbOut{font-size:.85rem}
-.fb-mini{margin-top:14px;font-size:.8rem;padding:7px 12px}
-.item .fb-mini{margin-top:8px}
 
-footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);margin-top:60px}
+footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);margin-top:60px}
 
 /* SVG 카드 앞면 */
 .cs .p{fill:var(--paper)}
@@ -244,7 +240,7 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.78rem;color:va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.3</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.4</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a></nav>
   </header>
 
@@ -327,40 +323,8 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.78rem;color:va
         <dt>정방향</dt><dd id="dlgUp"></dd>
         <dt>역방향</dt><dd id="dlgRev"></dd>
       </dl>
-      <button type="button" class="btn fb-mini" id="dlgFeedback">이 카드에 의견 보내기</button>
     </div>
   </div>
-</dialog>
-
-<!-- 검수판: 전문가 의견을 문자 답장용 글로 만들어 복사 -->
-<button type="button" class="fb-fab" id="fbOpen">의견 보내기</button>
-<dialog id="fbDlg" aria-labelledby="fbTitle">
-  <button class="dlg-close" id="fbClose" aria-label="닫기">×</button>
-  <form class="fb" id="fbForm" autocomplete="off">
-    <h3 id="fbTitle">검수 의견 보내기</h3>
-    <p class="fb-help">의견을 쓰고 <b>문자용으로 복사</b>를 누른 뒤, 링크를 받은 문자에 답장으로 붙여 넣어 주세요.</p>
-    <label for="fbTarget">어느 부분인가요?</label>
-    <select id="fbTarget">
-      <option value="overall">전체 인상</option>
-      <option value="today">오늘의 카드</option>
-      <option value="flow">리딩 진행 방식 (질문·스프레드·카드 뽑기)</option>
-      <option value="summary">리딩 요약 문장</option>
-      <option value="card">카드 해석 문구</option>
-      <option value="design">디자인·글씨 크기·읽기 편함</option>
-      <option value="etc">기타</option>
-    </select>
-    <div class="fb-card" id="fbCardRow" hidden>
-      <div><label for="fbCard">카드</label><select id="fbCard"></select></div>
-      <div><label for="fbOri">방향</label><select id="fbOri"><option>정방향</option><option>역방향</option><option>둘 다</option></select></div>
-    </div>
-    <label for="fbText">의견</label>
-    <textarea id="fbText" rows="5" maxlength="1000" required placeholder="예) 역방향 해석이 너무 부정적입니다. '정체' 대신 '숨 고르기'로 표현하면 좋겠습니다."></textarea>
-    <label for="fbName">이름 (선택)</label>
-    <input type="text" id="fbName" maxlength="30" placeholder="예) 김OO">
-    <button type="submit" class="btn solid">문자용으로 복사</button>
-    <p class="note" id="fbNote" aria-live="polite"></p>
-    <textarea id="fbOut" rows="7" readonly hidden aria-label="복사할 의견"></textarea>
-  </form>
 </dialog>
 
 <script>
@@ -674,7 +638,7 @@ function summarize(cards,opt={}){
   const last=cards[n-1];
   lines.push(sk==="sac"
     ? `조언 자리의 ${last.c.name} 카드가 지금 해야 할 일을 알려줍니다.`   // R-5i
-    : `미래 자리의 ${last.c.name} 카드가 이 흐름이 향하는 방향입니다.`);  // R-5h
+    : `미래 자리의 ${last.c.name} 카드가 이 흐름이 향하는 방향을 보여 줍니다.`);  // R-5h
   return lines;
 }
 /* R-13: 건강·투자·법률 질문 감지. 한 글자 단어(약, 암, 병)는 '약속', '암호' 같은 오탐이 커서 두 글자 이상만 쓴다 */
@@ -697,10 +661,9 @@ function renderReading(){
         <div class="mini cs${x.rev?" rev":""}">${cardSVG(x.c)}</div>
         <div>
           <div class="label">${x.pos}</div>
-          <h3>${x.c.name} <span class="${x.rev?"tag-rev":""}" style="font-size:.8rem;font-family:var(--f-ui)">${x.rev?"역방향":"정방향"}</span></h3>
+          <h3>${x.c.name} <span class="${x.rev?"tag-rev":""}" style="font-size:.8125rem;font-family:var(--f-ui)">${x.rev?"역방향":"정방향"}</span></h3>
           <div class="kw">${x.c.kw}</div>
           <p>${x.rev?x.c.rev:x.c.up}</p>
-          <button type="button" class="btn fb-mini" data-fb-card="${x.c.id}" data-fb-ori="${x.rev?"역방향":"정방향"}">이 해석에 의견</button>
         </div>
       </div>`).join("")}
     <div class="actions">
@@ -745,7 +708,6 @@ grid.addEventListener("click",e=>{
   $("#dlgTitle").textContent=c.name;
   $("#dlgEn").textContent=c.en+(c.group==="major"?` · 메이저 아르카나 ${ROMAN[c.num]}`:` · ${SUITS[c.group].ko} (${SUITS[c.group].el})`);
   $("#dlgKw").textContent=c.kw;$("#dlgUp").textContent=c.up;$("#dlgRev").textContent=c.rev;
-  $("#dlgFeedback").dataset.id=c.id;
   dlg.showModal();
 });
 $("#dlgClose").addEventListener("click",()=>dlg.close());
@@ -854,61 +816,11 @@ setInterval(()=>{
   const el=$("#todayLeft");if(el)el.textContent=untilMidnightKST();
 },30000);
 
-/* ───────── 검수 의견 (R-17) ─────────
-   외부 전문가는 공개 링크로만 보므로 서버 저장 없이, 문자 답장용 글을 만들어 복사한다 */
+/* 화면 머리의 검수판 버전 */
 const VERSION=$("#ver").textContent;
-const fbDlg=$("#fbDlg");
-const FB_LABEL={overall:"전체 인상",today:"오늘의 카드",flow:"리딩 진행 방식",summary:"리딩 요약 문장",card:"카드 해석 문구",design:"디자인·글씨 크기",etc:"기타"};
-$("#fbCard").innerHTML=DECK.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
-function syncFbTarget(){$("#fbCardRow").hidden=$("#fbTarget").value!=="card";}
-function openFeedback(pre={}){
-  $("#fbTarget").value=pre.target||"overall";
-  if(pre.cardId!=null) $("#fbCard").value=String(pre.cardId);
-  if(pre.ori) $("#fbOri").value=pre.ori;
-  syncFbTarget();
-  $("#fbNote").textContent="";$("#fbOut").hidden=true;
-  try{$("#fbName").value=$("#fbName").value||localStorage.getItem("tarot78.fbname")||"";}catch(e){}
-  if(dlg.open) dlg.close();
-  fbDlg.showModal();$("#fbText").focus();
-}
-function feedbackText({target,cardId,ori,text,name}){
-  const lines=[`[78장의 밤 검수 ${VERSION}]`];
-  if(target==="card"){
-    const c=DECK[+cardId];
-    lines.push(`대상: 카드 해석 · ${c.name} · ${ori}`);
-    if(ori!=="역방향") lines.push(`현재 정방향: ${c.up}`);
-    if(ori!=="정방향") lines.push(`현재 역방향: ${c.rev}`);
-  } else lines.push(`대상: ${FB_LABEL[target]}`);
-  lines.push(`의견: ${text.trim()}`);
-  if(name&&name.trim()) lines.push(`보낸 사람: ${name.trim()}`);
-  return lines.join("\n");
-}
-$("#fbTarget").addEventListener("change",syncFbTarget);
-$("#fbOpen").addEventListener("click",()=>openFeedback());
-$("#fbClose").addEventListener("click",()=>fbDlg.close());
-fbDlg.addEventListener("click",e=>{if(e.target===fbDlg)fbDlg.close();});
-$("#dlgFeedback").addEventListener("click",()=>openFeedback({target:"card",cardId:$("#dlgFeedback").dataset.id,ori:"둘 다"}));
-out.addEventListener("click",e=>{const b=e.target.closest("[data-fb-card]");if(b)openFeedback({target:"card",cardId:b.dataset.fbCard,ori:b.dataset.fbOri});});
-$("#fbForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const text=$("#fbText").value;
-  if(!text.trim()){$("#fbNote").textContent="의견을 적어 주세요.";$("#fbText").focus();return;}
-  const name=$("#fbName").value;
-  try{localStorage.setItem("tarot78.fbname",name.trim());}catch(err){}
-  const txt=feedbackText({target:$("#fbTarget").value,cardId:$("#fbCard").value,ori:$("#fbOri").value,text,name});
-  const fallback=()=>{
-    const o=$("#fbOut");o.value=txt;o.hidden=false;o.focus();o.select();
-    $("#fbNote").textContent="자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 전체 선택 후 복사해 주세요.";
-  };
-  if(!navigator.clipboard){fallback();return;}
-  navigator.clipboard.writeText(txt).then(()=>{
-    $("#fbNote").textContent="복사했습니다. 링크를 받은 문자에 답장으로 붙여 넣어 주세요.";
-    $("#fbText").value="";
-  }).catch(fallback);
-});
 
 /* 자동 시험(tests/scoring.test.js)이 쓰는 창구. 화면 동작에는 영향 없음 */
-window.TarotCore={DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
+window.TarotCore={DECK,SPREADS,SUITS,TIPS,summarize,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
   shuffleDeck,revFlags:()=>revFlags.slice(),
   forceDeck(spec){ // spec = [[카드id, 역방향여부], ...] 를 덱 맨 앞에 놓는다
     const ids=spec.map(x=>x[0]);
