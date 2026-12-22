@@ -110,18 +110,7 @@ body{overflow-x:clip}
 .fan.locked button{cursor:default}
 .fan.locked button:hover{translate:none}
 
-.back{
-  background-color:var(--oxblood);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(200,165,90,.22) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(-45deg, rgba(200,165,90,.22) 0 1px, transparent 1px 7px);
-  border:2px solid var(--brass-dim);
-  position:relative;
-}
-.back::after{
-  content:"";position:absolute;inset:28% 22%;border:1px solid var(--brass);border-radius:50%;
-  box-shadow:inset 0 0 0 4px var(--oxblood), inset 0 0 0 5px var(--brass-dim);
-}
+.back{background:#2b1e14 url(back.svg) center/100% 100% no-repeat;position:relative}
 
 /* 펼침 자리 */
 .spread{display:flex;justify-content:center;gap:clamp(10px,3vw,36px);margin-top:10px;flex-wrap:wrap}
@@ -220,6 +209,10 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:
 .cs .nm{font-size:10.5px}
 .cs .en{font-size:5.6px;font-family:var(--f-ui);letter-spacing:.06em;fill:#6e6152}
 .cs svg,svg.cs{display:block;width:100%;height:100%}
+.an .nv-num{font-family:var(--f-display);font-size:7px;fill:#5a3e18}
+.an .nv-nm{font-family:var(--f-display);font-size:9.5px;fill:#3a2a1a}
+.an .nv-en{font-family:var(--f-ui);font-size:4.6px;letter-spacing:.08em;fill:#7a5a26}
+.an .nv-v{fill:none;stroke:#9a7233;stroke-width:1}
 
 @media (max-width:640px){
   .ask{grid-template-columns:1fr}
@@ -255,10 +248,16 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="nvGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".35" stop-color="#c99a45"/><stop offset=".6" stop-color="#f0d488"/><stop offset="1" stop-color="#9a7233"/></linearGradient>
+ <linearGradient id="nvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7edd2"/><stop offset="1" stop-color="#e8d5a6"/></linearGradient>
+ <pattern id="nvMosaic" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#d9b867"/><path d="M0 2.5 Q2.5 0 5 2.5 Q2.5 5 0 2.5Z" fill="none" stroke="#a8823c" stroke-width=".35"/><circle cx="2.5" cy="2.5" r=".55" fill="#f5e2a6"/></pattern>
+ <clipPath id="nvArch"><path d="M16 44 L16 126 L84 126 L84 44 A34 30 0 0 0 16 44 Z"/></clipPath>
+</defs></svg>
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.5</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.6</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -325,7 +324,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
   <footer>
     타로 리딩은 재미와 자기 성찰을 위한 콘텐츠입니다. 건강·법률·투자 등 중요한 결정은 전문가와 상의하세요.<br>
-    카드 일러스트는 이 사이트를 위해 새로 그린 상징 도안입니다.<br>
+    카드 그림: 파멜라 콜먼 스미스, 라이더-웨이트 타로 1909년 원판(저작권 만료, Wikimedia Commons 스캔). 금테·뒷면 도안은 이 사이트를 위해 새로 그렸습니다.<br>
     <button type="button" class="btn fb-mini" id="fbOpenFoot">검수 의견 보내기</button>
   </footer>
 </div>
@@ -559,17 +558,38 @@ function centerArt(c){
   const rank=c.num-9; // 1..4
   return `<g transform="translate(0,-30)">${crown(rank)}</g><g transform="translate(0,10) scale(2.2)">${g}</g>`;
 }
-function cardSVG(c){
+/* 카드 앞면: 직접 그린 아르누보 금테 + 1909년 라이더-웨이트 원판 그림(퍼블릭 도메인, R-19).
+   그림을 못 불러오면 그 아래에 깔린 기호 도안이 보인다. lazy=true면 화면에 보일 때 그림을 불러온다 */
+const ART=id=>`cards/${String(id).padStart(2,"0")}.jpg`;
+function nvVine(){
+  return `<path d="M15 130 C15 118 24 116 22 108 C20 101 12 104 14 96" class="nv-v"/><path d="M22 108 C26 106 28 110 26 113" class="nv-v"/>
+  <ellipse cx="14.5" cy="95" rx="1.6" ry="2.6" fill="#c99a45" transform="rotate(-20 14.5 95)"/><circle cx="26" cy="113.5" r="1.3" fill="#7d2f2c"/>`;
+}
+function cardSVG(c,lazy=false){
   const top = c.group==="major" ? ROMAN[c.num] : (c.num===0?"A":c.num<=9?String(c.num+1):RANK_KO[c.num]);
-  return `<svg class="cs" viewBox="0 0 100 170" aria-hidden="true" focusable="false">
-  <rect class="p" x="0" y="0" width="100" height="170" rx="7"/>
-  <rect class="fr" x="5" y="5" width="90" height="160" rx="4"/>
-  <rect class="fr2" x="8" y="8" width="84" height="154" rx="2.5"/>
-  <text class="num" x="50" y="24" text-anchor="middle">${top}</text>
-  <g transform="translate(50,84)">${centerArt(c)}</g>
-  <rect class="p2" x="12" y="136" width="76" height="22" rx="2"/>
-  <text class="nm" x="50" y="149" text-anchor="middle">${c.group==="major"?c.name:SUITS[c.group].ko+" "+RANK_KO[c.num]}</text>
-  <text class="en" x="50" y="156.5" text-anchor="middle">${c.en.toUpperCase()}</text>
+  const nm = c.group==="major"?c.name:SUITS[c.group].ko+" "+RANK_KO[c.num];
+  const arch="M16 44 L16 126 L84 126 L84 44 A34 30 0 0 0 16 44 Z";
+  const img=lazy?`data-src="${ART(c.id)}"`:`href="${ART(c.id)}"`;
+  return `<svg class="cs an" viewBox="0 0 100 170" aria-hidden="true" focusable="false">
+  <rect width="100" height="170" rx="6" fill="#f4ead2"/>
+  <rect x="3" y="3" width="94" height="164" rx="4.5" fill="url(#nvMosaic)"/>
+  <rect x="3" y="3" width="94" height="164" rx="4.5" fill="none" stroke="url(#nvGold)" stroke-width="2.2"/>
+  <rect x="6" y="6" width="88" height="158" rx="3" fill="none" stroke="#7a5a26" stroke-width=".5"/>
+  <g stroke="url(#nvGold)" stroke-width="1.6"><line x1="10" y1="40" x2="10" y2="128"/><line x1="90" y1="40" x2="90" y2="128"/></g>
+  <g fill="#f4ead2" stroke="#9a7233" stroke-width=".6"><circle cx="10" cy="38" r="2.4"/><circle cx="90" cy="38" r="2.4"/></g>
+  <g fill="#7d2f2c"><circle cx="10" cy="38" r="1"/><circle cx="90" cy="38" r="1"/></g>
+  <path d="${arch}" fill="url(#nvSky)"/>
+  <g transform="translate(50,84) scale(.82)">${centerArt(c)}</g>
+  <image class="art" ${img} x="16" y="14" width="68" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#nvArch)"/>
+  ${nvVine()}<g transform="translate(100,0) scale(-1,1)">${nvVine()}</g>
+  <path d="${arch}" fill="none" stroke="url(#nvGold)" stroke-width="2"/>
+  <rect x="37" y="7" width="26" height="11" rx="5.5" fill="#f4ead2" stroke="url(#nvGold)" stroke-width="1.2"/>
+  <text x="50" y="15" text-anchor="middle" class="nv-num">${top}</text>
+  <path d="M12 136 Q12 132 16 132 L84 132 Q88 132 88 136 L88 154 Q88 158 84 158 L16 158 Q12 158 12 154 Z" fill="#f4ead2" stroke="url(#nvGold)" stroke-width="1.4"/>
+  <path d="M8 145 Q10 141 12 145 Q10 149 8 145Z M92 145 Q90 141 88 145 Q90 149 92 145Z" fill="#c99a45"/>
+  <text x="50" y="146" text-anchor="middle" class="nv-nm">${nm}</text>
+  <text x="50" y="153.5" text-anchor="middle" class="nv-en">${c.en.toUpperCase()}</text>
+  <g fill="#7d2f2c"><circle cx="44" cy="162" r=".9"/><circle cx="50" cy="162" r="1.2"/><circle cx="56" cy="162" r=".9"/></g>
 </svg>`;
 }
 
@@ -749,9 +769,13 @@ const grid=$("#grid"), dlg=$("#dlg");
 function renderGrid(f){
   grid.innerHTML=DECK.filter(c=>f==="all"||c.group===f).map(c=>`
     <button type="button" class="lib-card" data-id="${c.id}">
-      <div class="mini">${cardSVG(c)}</div><span>${c.name}</span>
+      <div class="mini">${cardSVG(c,true)}</div><span>${c.name}</span>
     </button>`).join("");
+  grid.querySelectorAll("image[data-src]").forEach(im=>artIO?artIO.observe(im.closest(".lib-card")):im.setAttribute("href",im.dataset.src));
 }
+const artIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  const im=e.target.querySelector("image[data-src]");if(im){im.setAttribute("href",im.dataset.src);im.removeAttribute("data-src");}
+  artIO.unobserve(e.target);}),{rootMargin:"300px"}):null;
 grid.addEventListener("click",e=>{
   const b=e.target.closest(".lib-card");if(!b)return;
   const c=DECK[+b.dataset.id];
