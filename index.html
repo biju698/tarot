@@ -242,6 +242,8 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:
 #fbOut{font-size:.85rem}
 .fb-mini{margin-top:14px;font-size:.875rem;padding:7px 14px;min-height:44px}
 .item .fb-mini{margin-top:8px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;margin-right:8px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;color:var(--brass);text-decoration:none}
 nav.top .nav-fb{font:inherit;font-family:var(--f-ui);font-size:.9rem;color:var(--brass);background:none;border:1px solid var(--brass-dim);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
 nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 </style>
@@ -256,7 +258,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.10</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.11</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -326,6 +328,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
     타로 리딩은 재미와 자기 성찰을 위한 콘텐츠입니다. 건강·법률·투자 등 중요한 결정은 전문가와 상의하세요.<br>
     해석은 라이더-웨이트 전통의 현대적 풀이를 기준으로 짧게 줄였습니다. 리더와 학파에 따라 다르게 읽을 수 있습니다.<br>
     카드 그림: 파멜라 콜먼 스미스, 라이더-웨이트 타로 1909년 원판(저작권 만료, Wikimedia Commons 스캔). 금테·뒷면 도안은 이 사이트를 위해 새로 그렸습니다.<br>
+    <a class="foot-link" href="card/">카드 78장 뜻 모아 보기 →</a><br>
     <button type="button" class="btn fb-mini" id="fbOpenFoot">검수 의견 보내기</button>
   </footer>
 </div>
@@ -342,6 +345,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
         <dt>정방향</dt><dd id="dlgUp"></dd>
         <dt>역방향</dt><dd id="dlgRev"></dd>
       </dl>
+      <a class="btn fb-mini" id="dlgPage" href="card/">카드 자세히 보기</a>
       <button type="button" class="btn fb-mini" id="dlgFeedback">이 카드에 의견 보내기</button>
     </div>
   </div>
@@ -781,6 +785,8 @@ function renderGrid(f){
     </button>`).join("");
   grid.querySelectorAll("image[data-src]").forEach(im=>artIO?artIO.observe(im.closest(".lib-card")):im.setAttribute("href",im.dataset.src));
 }
+/* R-21: 카드별 페이지 주소. 영문 이름 소문자 + 하이픈 (the-fool, ace-of-wands) */
+const cardSlug=c=>c.en.toLowerCase().replace(/\s+/g,"-");
 const artIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
   const im=e.target.querySelector("image[data-src]");if(im){im.setAttribute("href",im.dataset.src);im.removeAttribute("data-src");}
   artIO.unobserve(e.target);}),{rootMargin:"300px"}):null;
@@ -792,6 +798,7 @@ grid.addEventListener("click",e=>{
   $("#dlgEn").textContent=c.en+(c.group==="major"?` · 메이저 아르카나 ${ROMAN[c.num]}`:` · ${SUITS[c.group].ko} (${SUITS[c.group].el})`);
   $("#dlgKw").textContent=c.kw;$("#dlgUp").textContent=c.up;$("#dlgRev").textContent=c.rev;
   $("#dlgFeedback").dataset.id=c.id;
+  $("#dlgPage").href=`card/${cardSlug(c)}.html`;
   dlg.showModal();
 });
 $("#dlgClose").addEventListener("click",()=>dlg.close());
@@ -955,7 +962,7 @@ $("#fbForm").addEventListener("submit",e=>{
 });
 
 /* 자동 시험(tests/scoring.test.js)이 쓰는 창구. 화면 동작에는 영향 없음 */
-window.TarotCore={DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
+window.TarotCore={cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
   shuffleDeck,revFlags:()=>revFlags.slice(),
   forceDeck(spec){ // spec = [[카드id, 역방향여부], ...] 를 덱 맨 앞에 놓는다
     const ids=spec.map(x=>x[0]);
