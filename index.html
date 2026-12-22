@@ -17,6 +17,17 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10201f">
+<!-- GA4 START (R-27) 측정 ID(G-로 시작)를 받으면 아래 GA_ID에만 넣는다. 비어 있으면 아무것도 불러오지 않는다. 카드 페이지는 build-cards.js가 이 묶음을 그대로 복사한다 -->
+<script>
+window.GA_ID="";
+if(/^G-[A-Z0-9]+$/.test(window.GA_ID)){
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+  gtag("js",new Date());gtag("config",window.GA_ID,{anonymize_ip:true});
+  var ga=document.createElement("script");ga.async=true;ga.src="https://www.googletagmanager.com/gtag/js?id="+window.GA_ID;document.head.appendChild(ga);
+  document.addEventListener("DOMContentLoaded",function(){var n=document.getElementById("gaNote");if(n)n.hidden=false;});
+}
+</script>
+<!-- GA4 END -->
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,6 +210,16 @@ dialog::backdrop{background:rgba(5,10,10,.7)}
 .today .tip b{font-family:var(--f-ui);font-size:.8125rem;letter-spacing:.08em;color:var(--brass);font-weight:500;margin-right:8px}
 .today .foot{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--f-ui);font-size:.8125rem;color:var(--muted)}
 .today p.wait{color:var(--muted)}
+.streak{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.15);font-family:var(--f-ui);font-size:.875rem}
+.streak p{margin:4px 0}
+.st-ev{color:var(--muted)}
+.st-n{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.st-n b{font-family:var(--f-display);color:var(--brass);font-size:1.15rem;font-weight:400}
+.st-n span{color:var(--text)}
+.st-new{color:#f0d488}
+.st-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.st-bar i{display:block;height:100%;background:var(--brass)}
+.st-next,.st-got{color:var(--muted)}
 .today .disc{font-family:var(--f-ui);font-size:.875rem;color:var(--muted);margin-top:8px}
 .warn{font-family:var(--f-ui);font-size:.88rem;border:1px solid #a5574f;color:#f0c3bb;background:rgba(125,47,44,.25);border-radius:6px;padding:12px 16px;margin:0}
 @media (max-width:640px){
@@ -272,7 +293,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.15</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.16</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -343,6 +364,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
     타로 리딩은 재미와 자기 성찰을 위한 콘텐츠입니다. 건강·법률·투자 등 중요한 결정은 전문가와 상의하세요.<br>
     해석은 라이더-웨이트 전통의 현대적 풀이를 기준으로 짧게 줄였습니다. 리더와 학파에 따라 다르게 읽을 수 있습니다.<br>
     카드 그림: 파멜라 콜먼 스미스, 라이더-웨이트 타로 1909년 원판(저작권 만료, Wikimedia Commons 스캔). 금테·뒷면 도안은 이 사이트를 위해 새로 그렸습니다.<br>
+    <span id="gaNote" hidden>방문 통계(구글 애널리틱스 4)를 위해 쿠키를 씁니다. 질문 글과 개인정보는 통계로 보내지 않습니다.<br></span>
     <a class="foot-link" href="card/">카드 78장 뜻 모아 보기 →</a><br>
     <button type="button" class="btn fb-mini" id="fbOpenFoot">검수 의견 보내기</button>
   </footer>
@@ -925,13 +947,12 @@ async function shareImage(p,note){
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
   note.textContent="이미지를 저장했습니다.";
 }
-/* R-23: 측정 지점. 분석 도구(GA4·Plausible 등)를 붙이면 자동으로 이어지고, 없으면 dataLayer에만 쌓인다.
-   개인정보(질문 글·연락처)는 절대 넣지 않는다 */
+/* R-23·R-27: 측정 지점. GA4가 연결돼 있으면(window.gtag) GA4로 보내고, 기록은 늘 window.tarotEvents에도 남긴다(시험·점검용).
+   GA4의 dataLayer와 섞이지 않게 이름을 따로 쓴다. 개인정보(질문 글·연락처)는 절대 넣지 않는다 */
 const AI_PRICES=["무료만","1,000원","3,000원","5,000원 이상"];
 function track(name,props={}){
-  (window.dataLayer=window.dataLayer||[]).push({event:name,...props});
+  (window.tarotEvents=window.tarotEvents||[]).push({event:name,...props});
   try{window.gtag?.("event",name,props);}catch(e){}
-  try{window.plausible?.(name,{props});}catch(e){}
 }
 function copyReading(q,cards,sum){
   const txt=[`[78장의 밤 타로] ${q||"질문 없음"}`,...cards.map(x=>`· ${x.pos}: ${x.c.name}(${x.rev?"역":"정"}) — ${x.rev?x.c.rev:x.c.up}`),"",...sum].join("\n");
@@ -1031,6 +1052,40 @@ function dailyPick(date,uid){
   return {card:DECK[h%78], rev:Math.floor(h/78)%3===0};
 }
 const TODAY_CLOSED=$("#todayText").innerHTML;
+/* R-26: 시범운영 1개월차 이벤트 "연속 방문". 오늘의 카드를 뒤집은 날을 이 기기에만 기록한다(서버로 보내지 않음).
+   연속 일수 = 오늘부터 거꾸로 하루도 빠짐없이 이어진 날 수. 배지 7·21·78일. 만난 카드 = 오늘의 카드로 나온 서로 다른 카드 수 */
+const STREAK_BADGES=[[7,"일주일의 밤"],[21,"스물하루의 밤"],[78,"일흔여덟 번째 밤"]];
+const prevDay=d=>new Date(Date.parse(d+"T00:00:00Z")-864e5).toISOString().slice(0,10);
+function streakOf(days,date){
+  const set=new Set(days);let n=0,d=date;
+  while(set.has(d)){n++;d=prevDay(d);}
+  return n;
+}
+const readList=k=>{try{const v=JSON.parse(store.get(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}};
+function recordVisit(date,cardId){
+  const days=readList("tarot78.days"), seen=readList("tarot78.seen");
+  const isNew=!days.includes(date);
+  if(isNew){days.push(date);days.sort();while(days.length>120)days.shift();store.set("tarot78.days",JSON.stringify(days));}
+  if(!seen.includes(cardId)){seen.push(cardId);store.set("tarot78.seen",JSON.stringify(seen));}
+  const streak=streakOf(days,date), best=Math.max(streak,+(store.get("tarot78.best")||0));
+  store.set("tarot78.best",String(best));
+  const badge=STREAK_BADGES.find(([n])=>n===streak);
+  if(isNew){track("streak_day",{days:streak});if(badge)track("streak_badge",{badge:badge[0]});}
+  return {streak,best,seen:seen.length,newBadge:badge?badge[1]:null};
+}
+function streakHTML(v){
+  const next=STREAK_BADGES.find(([n])=>n>v.streak), got=STREAK_BADGES.filter(([n])=>n<=v.best).map(b=>b[1]);
+  const prevN=[...STREAK_BADGES].reverse().find(([n])=>n<=v.streak)?.[0]||0;
+  const pct=next?Math.round((v.streak-prevN)/(next[0]-prevN)*100):100;
+  return `<div class="streak" id="streak">
+    <p class="st-ev">시범운영 이벤트 · 매일 오늘의 카드를 뒤집어 배지를 모아 보세요</p>
+    <p class="st-n"><b>연속 ${v.streak}일째</b><span>만난 카드 ${v.seen}/78</span>${v.best>v.streak?`<span>최고 ${v.best}일</span>`:""}</p>
+    ${v.newBadge?`<p class="st-new" id="streakNew">배지를 얻었습니다: ${v.newBadge}</p>`:""}
+    ${next?`<div class="st-bar" role="progressbar" aria-label="다음 배지까지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+    <p class="st-next">'${next[1]}'까지 ${next[0]-v.streak}일</p>`:`<p class="st-next">모든 배지를 모았습니다.</p>`}
+    ${got.length?`<p class="st-got">모은 배지: ${got.join(" · ")}</p>`:""}
+  </div>`;
+}
 function todayNotes(){ // R-14 면책 + Q5 저장 차단 안내
   return `<p class="disc">재미로 보는 오늘의 카드입니다.</p>`+
     (storageOK()?"":`<p class="disc" id="storeNote">이 브라우저는 저장이 막혀 있어 모든 방문자에게 같은 카드가 보입니다.</p>`);
@@ -1053,6 +1108,7 @@ function openToday(instant){
   if(instant){f.style.transition="none";f.classList.add("on");f.offsetHeight;f.style.transition="";}
   else f.classList.add("on");
   store.set("tarot78.opened",today.date);
+  const visit=storageOK()?recordVisit(today.date,c.id):null;
   $("#todayLabel").textContent=`오늘의 카드: ${c.name} ${rev?"역방향":"정방향"}`;
   const tip=TIPS[c.group][rev?1:0];
   const render=()=>{
@@ -1062,6 +1118,7 @@ function openToday(instant){
       <div class="kw">${c.kw}</div>
       <p>${rev?c.rev:c.up}</p>
       <p class="tip"><b>오늘 할 일</b>${tip}</p>
+      ${visit?streakHTML(visit):""}
       <div class="foot"><span>다음 카드까지 <span id="todayLeft">${untilMidnightKST()}</span></span>
         <button type="button" class="btn" id="todayCopy">복사</button><button type="button" class="btn" id="todayShare">이미지</button><span id="todayNote"></span></div>${todayNotes()}`;
     const timg=makeShareImage({kind:"today",date:today.date,cards:[{c,rev,pos:"오늘의 카드"}],tip});
@@ -1138,7 +1195,7 @@ $("#fbForm").addEventListener("submit",e=>{
 });
 
 /* 자동 시험(tests/scoring.test.js)이 쓰는 창구. 화면 동작에는 영향 없음 */
-window.TarotCore={fanModeFor,setFanMode:m=>{fanMode=FAN_MODES.indexOf(m);layoutFan(false);},FAN_MODES,makeShareImage,cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
+window.TarotCore={streakOf,recordVisit,STREAK_BADGES,fanModeFor,setFanMode:m=>{fanMode=FAN_MODES.indexOf(m);layoutFan(false);},FAN_MODES,makeShareImage,cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
   shuffleDeck,revFlags:()=>revFlags.slice(),
   forceDeck(spec){ // spec = [[카드id, 역방향여부], ...] 를 덱 맨 앞에 놓는다
     const ids=spec.map(x=>x[0]);

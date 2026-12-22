@@ -15,6 +15,17 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10201f">
+<!-- GA4 START (R-27) 측정 ID(G-로 시작)를 받으면 아래 GA_ID에만 넣는다. 비어 있으면 아무것도 불러오지 않는다. 카드 페이지는 build-cards.js가 이 묶음을 그대로 복사한다 -->
+<script>
+window.GA_ID="";
+if(/^G-[A-Z0-9]+$/.test(window.GA_ID)){
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+  gtag("js",new Date());gtag("config",window.GA_ID,{anonymize_ip:true});
+  var ga=document.createElement("script");ga.async=true;ga.src="https://www.googletagmanager.com/gtag/js?id="+window.GA_ID;document.head.appendChild(ga);
+  document.addEventListener("DOMContentLoaded",function(){var n=document.getElementById("gaNote");if(n)n.hidden=false;});
+}
+</script>
+<!-- GA4 END -->
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,6 +174,7 @@ h3{font-family:var(--f-display);color:var(--brass);margin:26px 0 8px}
 타로 리딩은 재미와 자기 성찰을 위한 콘텐츠입니다. 건강·법률·투자 등 중요한 결정은 전문가와 상의하세요.<br>
 해석은 라이더-웨이트 전통의 현대적 풀이를 기준으로 짧게 줄였습니다. 리더와 학파에 따라 다르게 읽을 수 있습니다.<br>
 카드 그림: 파멜라 콜먼 스미스, 라이더-웨이트 타로 1909년 원판(저작권 만료, Wikimedia Commons 스캔). 금테·뒷면 도안은 이 사이트를 위해 새로 그렸습니다.
+<span id="gaNote" hidden><br>방문 통계(구글 애널리틱스 4)를 위해 쿠키를 씁니다. 개인정보는 통계로 보내지 않습니다.</span>
 </footer>
 </div>
 </body>
