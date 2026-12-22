@@ -258,7 +258,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.11</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.12</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -751,13 +751,110 @@ function renderReading(){
       </div>`).join("")}
     <div class="actions">
       <button type="button" class="btn solid" id="againBtn">새로 뽑기</button>
+      <button type="button" class="btn" id="shareBtn">이미지로 공유</button>
       <button type="button" class="btn" id="copyBtn">결과 복사</button>
     </div>
+    <p class="note" id="shareNote">${q?"질문도 이미지에 함께 들어갑니다.":""}</p>
     <p class="note" id="copyNote">재미로 보는 타로입니다. 결정은 스스로 내리세요.</p>`;
   out.hidden=false;
   $("#againBtn").addEventListener("click",restart);
   $("#copyBtn").addEventListener("click",()=>copyReading(q,cards,sum));
+  const img=makeShareImage({kind:"reading",q,cards,lines:sum,spreadKey}); // R-22: 미리 만들어 두어 버튼을 누르면 바로 공유
+  $("#shareBtn").addEventListener("click",()=>shareImage(img,$("#shareNote")));
   out.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"});
+}
+
+/* R-22: 결과 이미지 공유. 1080×1350(4:5) PNG를 캔버스로 그린다. 공유 시트가 있으면(휴대폰) 공유, 없으면 내려받기.
+   카드 그림은 금테 안에서 역방향이면 그림만 뒤집는다(R-19). 주소는 og:url에서 읽는다(운영 주소가 바뀌어도 한 곳만 고침). */
+const SHARE_W=1080, SHARE_H=1350;
+const shareHost=()=>(document.querySelector('meta[property="og:url"]')?.content||"").replace(/^https?:\/\//,"").replace(/\/$/,"");
+function loadImg(src){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});}
+function wrapLines(ctx,text,maxW,maxLines){
+  const out=[];let line="";
+  for(const word of text.split(/\s+/)){
+    const t=line?line+" "+word:word;
+    if(ctx.measureText(t).width<=maxW){line=t;continue;}
+    if(line)out.push(line);
+    line=word;
+    while(ctx.measureText(line).width>maxW){let k=line.length;while(k>1&&ctx.measureText(line.slice(0,k)).width>maxW)k--;out.push(line.slice(0,k));line=line.slice(k);}
+  }
+  if(line)out.push(line);
+  if(out.length>maxLines){out.length=maxLines;out[maxLines-1]=out[maxLines-1].replace(/.?$/,"…");}
+  return out;
+}
+function drawCard(ctx,im,x,y,w,h,rev){
+  const r=w*.06;
+  const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,"#f6e3a1");g.addColorStop(.45,"#c99a45");g.addColorStop(.7,"#f0d488");g.addColorStop(1,"#9a7233");
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=30;ctx.shadowOffsetY=14;
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=g;ctx.fill();ctx.restore();
+  const p=w*.07, ix=x+p, iy=y+p, iw=w-2*p, ih=h-2*p;
+  ctx.save();ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,r*.5);ctx.clip();
+  ctx.fillStyle="#efe5cf";ctx.fillRect(ix,iy,iw,ih);
+  if(im){const s=Math.max(iw/im.width,ih/im.height),dw=im.width*s,dh=im.height*s;
+    ctx.translate(ix+iw/2,iy+ih/2);if(rev)ctx.rotate(Math.PI);ctx.drawImage(im,-dw/2,-dh/2,dw,dh);}
+  ctx.restore();
+  ctx.strokeStyle="#7a5a26";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,r*.5);ctx.stroke();
+}
+async function makeShareImage(o){
+  try{
+    // 한글 웹폰트는 글자 범위별로 나뉘어 있어, 실제 쓸 글자를 넘겨야 그 조각까지 받아 온다
+    const all=[o.q||"",o.date||"",o.tip||"",...(o.lines||[]),...o.cards.flatMap(x=>[x.pos,x.c.name,x.c.up,x.c.rev]),"78장의 밤 타로 리딩 오늘의 카드 질문 없이 뽑은 정방향 역방향 재미로 보는 할 일 · “”…"].join(" ");
+    await Promise.all(['700 40px "Song Myung"','400 30px "Gowun Batang"','500 26px "IBM Plex Sans KR"'].map(f=>document.fonts?.load(f,all).catch(()=>{})));
+    const ims=await Promise.all(o.cards.map(x=>loadImg(ART(x.c.id))));
+    const cv=document.createElement("canvas");cv.width=SHARE_W;cv.height=SHARE_H;
+    const ctx=cv.getContext("2d");
+    const bg=ctx.createRadialGradient(540,0,50,540,300,1300);bg.addColorStop(0,"#18302d");bg.addColorStop(1,"#10201f");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,SHARE_W,SHARE_H);
+    ctx.strokeStyle="#8d7746";ctx.lineWidth=2;ctx.strokeRect(30,30,SHARE_W-60,SHARE_H-60);
+    const UI='"IBM Plex Sans KR",system-ui,sans-serif', DISP='"Song Myung",serif', BODY='"Gowun Batang",serif';
+    ctx.textAlign="center";ctx.textBaseline="alphabetic";
+    ctx.fillStyle="#c8a55a";ctx.font=`500 26px ${UI}`;
+    ctx.fillText(o.kind==="today"?`오늘의 카드 · ${o.date}`:"78장의 밤 · 타로 리딩",540,100);
+    let y=170;
+    if(o.kind==="reading"){
+      ctx.font=`700 44px ${DISP}`;ctx.fillStyle="#ece3cf";
+      for(const l of wrapLines(ctx,o.q?`“${o.q}”`:"질문 없이 뽑은 리딩",900,2)){ctx.fillText(l,540,y);y+=58;}
+      y+=10;
+    }
+    const n=o.cards.length, cw=n===1?400:290, chh=Math.round(cw*1.55), gap=n===1?0:40;
+    const x0=540-(n*cw+(n-1)*gap)/2;
+    o.cards.forEach((x,k)=>{
+      const cx=x0+k*(cw+gap);
+      drawCard(ctx,ims[k],cx,y,cw,chh,x.rev);
+      ctx.fillStyle="#a3ada1";ctx.font=`500 24px ${UI}`;
+      if(n>1)ctx.fillText(x.pos,cx+cw/2,y+chh+40);
+      ctx.fillStyle="#ece3cf";ctx.font=`700 ${n===1?44:32}px ${DISP}`;
+      ctx.fillText(x.c.name,cx+cw/2,y+chh+(n>1?84:62));
+      ctx.fillStyle=x.rev?"#e08a7c":"#c8a55a";ctx.font=`500 24px ${UI}`;
+      ctx.fillText(x.rev?"역방향":"정방향",cx+cw/2,y+chh+(n>1?122:102));
+    });
+    y+=chh+(n>1?180:150);
+    const x=o.cards[0];
+    const body=o.kind==="today"?[x.rev?x.c.rev:x.c.up,`오늘 할 일 · ${o.tip}`]:o.lines;
+    ctx.font=`400 30px ${BODY}`;ctx.fillStyle="#ece3cf";
+    const maxY=SHARE_H-130;
+    for(const para of body){
+      for(const l of wrapLines(ctx,para,900,4)){if(y>maxY)break;ctx.fillText(l,540,y);y+=46;}
+      y+=14;
+    }
+    ctx.fillStyle="#8d7746";ctx.font=`500 24px ${UI}`;
+    ctx.fillText(`재미로 보는 타로 · ${shareHost()||"78장의 밤"}`,540,SHARE_H-70);
+    return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+  }catch(e){return null;}
+}
+async function shareImage(p,note){
+  const blob=await p;
+  if(!blob){note.textContent="이 브라우저에서는 이미지를 만들 수 없습니다. 결과 복사를 써 주세요.";return;}
+  const name=`tarot-${kstDate().replace(/-/g,"")}.png`;
+  const file=new File([blob],name,{type:"image/png"});
+  if(navigator.canShare?.({files:[file]})){
+    try{await navigator.share({files:[file],title:"78장의 밤"});note.textContent="";}
+    catch(e){if(e.name!=="AbortError")note.textContent="공유가 막혀 있습니다. 다시 눌러 주세요.";}
+    return;
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  note.textContent="이미지를 저장했습니다.";
 }
 function copyReading(q,cards,sum){
   const txt=[`[78장의 밤 타로] ${q||"질문 없음"}`,...cards.map(x=>`· ${x.pos}: ${x.c.name}(${x.rev?"역":"정"}) — ${x.rev?x.c.rev:x.c.up}`),"",...sum].join("\n");
@@ -889,7 +986,9 @@ function openToday(instant){
       <p>${rev?c.rev:c.up}</p>
       <p class="tip"><b>오늘 할 일</b>${tip}</p>
       <div class="foot"><span>다음 카드까지 <span id="todayLeft">${untilMidnightKST()}</span></span>
-        <button type="button" class="btn" id="todayCopy">복사</button><span id="todayNote"></span></div>${todayNotes()}`;
+        <button type="button" class="btn" id="todayCopy">복사</button><button type="button" class="btn" id="todayShare">이미지</button><span id="todayNote"></span></div>${todayNotes()}`;
+    const timg=makeShareImage({kind:"today",date:today.date,cards:[{c,rev,pos:"오늘의 카드"}],tip});
+    $("#todayShare").addEventListener("click",()=>shareImage(timg,$("#todayNote")));
     $("#todayCopy").addEventListener("click",()=>{
       const txt=`[78장의 밤 · 오늘의 카드 ${today.date}] ${c.name}(${rev?"역":"정"})\n${rev?c.rev:c.up}\n오늘 할 일: ${tip}`;
       navigator.clipboard?.writeText(txt).then(()=>{$("#todayNote").textContent="복사했습니다.";})
@@ -962,7 +1061,7 @@ $("#fbForm").addEventListener("submit",e=>{
 });
 
 /* 자동 시험(tests/scoring.test.js)이 쓰는 창구. 화면 동작에는 영향 없음 */
-window.TarotCore={cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
+window.TarotCore={makeShareImage,cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
   shuffleDeck,revFlags:()=>revFlags.slice(),
   forceDeck(spec){ // spec = [[카드id, 역방향여부], ...] 를 덱 맨 앞에 놓는다
     const ids=spec.map(x=>x[0]);
