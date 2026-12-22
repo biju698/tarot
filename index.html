@@ -255,7 +255,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.8</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.9</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -689,10 +689,13 @@ function summarize(cards,opt={}){
   const counts={};cards.forEach(x=>{if(x.c.group!=="major")counts[x.c.group]=(counts[x.c.group]||0)+1;});
   const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
   if(n===1){
-    const x=cards[0], s=SUITS[x.c.group];
+    const x=cards[0], s=SUITS[x.c.group], [k1,k2,k3]=x.c.kw.split(" · ");
     lines.push(x.c.group==="major"
-      ? "메이저 아르카나가 나왔습니다. 사소한 일보다 삶의 방향에 관한 메시지입니다."           // R-5a
-      : `${s.ko}(${s.el}) 카드입니다. 지금은 ${s.theme} 쪽에서 신호가 옵니다.`);              // R-5b
+      ? `메이저 아르카나 '${x.c.name}' 카드가 나왔습니다. 사소한 일보다 삶의 방향에 관한 메시지입니다.` // R-5a
+      : `${s.ko}(${s.el}) 카드, ${x.c.name}입니다. 지금은 ${s.theme} 쪽에서 신호가 옵니다.`);          // R-5b
+    lines.push(x.rev                                                                                     // R-5k
+      ? `역방향이라 '${k1}'의 기운이 막히거나 엇나가 있습니다. '${k2}'${josa(k2,"과/와")} '${k3}' 중 어디가 걸리는지 살펴보세요.`
+      : `핵심은 '${k1}'입니다. '${k2}'${josa(k2,"과/와")} '${k3}'${josa(k3,"을/를")} 함께 떠올려 보세요.`);
     return lines;
   }
   if(majors>=2) lines.push(`메이저 아르카나가 ${majors}장입니다. 일상의 작은 일이 아니라 큰 흐름이 바뀌는 질문입니다.`); // R-5c
