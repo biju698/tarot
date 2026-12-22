@@ -142,6 +142,7 @@ body{overflow-x:clip}
 .item p{margin:0;min-width:0}
 .item > div{min-width:0}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .note{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);text-align:center}
 .notes .note{margin:4px 0}.notes .note:empty{display:none}
 .ai-box{margin-top:4px;border:1px dashed var(--brass-dim);border-radius:12px;padding:18px;text-align:center}
@@ -276,7 +277,8 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
   <main>
     <section class="today" id="today" aria-labelledby="h-today">
-      <div class="cardbox" id="todayCard" role="button" tabindex="0" aria-label="오늘의 카드 뒤집기">
+      <div class="cardbox" id="todayCard" role="button" tabindex="0">
+        <span class="sr" id="todayLabel">오늘의 카드 뒤집기</span>
         <div class="flip" aria-hidden="true"><div class="back"></div><div class="face" id="todayFace"></div></div>
       </div>
       <div id="todayText" aria-live="polite">
@@ -1008,7 +1010,7 @@ function initToday(){
   today.date=kstDate();
   Object.assign(today,dailyPick(today.date,visitorId()));
   $("#todayText").innerHTML=TODAY_CLOSED+todayNotes();
-  $("#todayCard").setAttribute("aria-label","오늘의 카드 뒤집기");
+  $("#todayLabel").textContent="오늘의 카드 뒤집기";
   const [y,mo,d]=today.date.split("-");
   $("#todayDate").textContent=`${y}년 ${+mo}월 ${+d}일`;
   $("#todayFace").className="face"+(today.rev?" rev":"");
@@ -1021,7 +1023,7 @@ function openToday(instant){
   if(instant){f.style.transition="none";f.classList.add("on");f.offsetHeight;f.style.transition="";}
   else f.classList.add("on");
   store.set("tarot78.opened",today.date);
-  $("#todayCard").setAttribute("aria-label",`오늘의 카드: ${c.name} ${rev?"역방향":"정방향"}`);
+  $("#todayLabel").textContent=`오늘의 카드: ${c.name} ${rev?"역방향":"정방향"}`;
   const tip=TIPS[c.group][rev?1:0];
   const render=()=>{
     $("#todayText").innerHTML=`
