@@ -21,7 +21,10 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&family=Song+Myung&display=swap">
+<!-- 웹폰트는 화면 그리기를 막지 않게 늦게 붙인다(성능). 글꼴이 오기 전엔 시스템 글꼴로 먼저 보인다 -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&family=Song+Myung&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&family=Song+Myung&display=swap"></noscript>
 <style>
 /* Layout: 카드 테이블 위에서 하는 의식. 위는 리딩 테이블(질문 → 덱 부채꼴 → 펼침 자리 → 해석), 아래는 78장 카드 사전. 의도적으로 단일 '밤' 테마. */
 :root{
@@ -158,7 +161,7 @@ section.lib{margin-top:72px;border-top:1px solid var(--line);padding-block:30px 
 .filters button{font-family:var(--f-ui);font-size:.875rem;padding:6px 14px;min-height:44px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px}
 .filters button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 14px;margin-top:22px}
-.lib-card{background:none;border:0;padding:0;color:inherit;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.lib-card{content-visibility:auto;contain-intrinsic-size:auto 92px auto 190px;background:none;border:0;padding:0;color:inherit;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
 .lib-card .mini{width:100%;aspect-ratio:100/170;border-radius:5px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.4);transition:translate .2s}
 .lib-card:hover .mini{translate:0 -4px}
 .lib-card span{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);line-height:1.35}
@@ -267,14 +270,14 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.13</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.14</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
   <main>
     <section class="today" id="today" aria-labelledby="h-today">
       <div class="cardbox" id="todayCard" role="button" tabindex="0" aria-label="오늘의 카드 뒤집기">
-        <div class="flip"><div class="back"></div><div class="face" id="todayFace"></div></div>
+        <div class="flip" aria-hidden="true"><div class="back"></div><div class="face" id="todayFace"></div></div>
       </div>
       <div id="todayText" aria-live="polite">
         <div class="meta"><span class="label">Card of the Day</span><span class="date" id="todayDate"></span></div>
