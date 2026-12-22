@@ -100,18 +100,20 @@ button{font:inherit;cursor:pointer}
 .table-area{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
 .hint{font-family:var(--f-ui);font-size:.85rem;color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .hint b{color:var(--brass);font-weight:500}
-.fan{position:relative;height:160px;margin-top:8px}
+.fan{position:relative;height:340px;margin-top:8px}
 body{overflow-x:clip}
 .fan button{
-  position:absolute;bottom:20px;width:58px;height:98px;padding:0;border:0;border-radius:5px;
-  transform-origin:50% 380%;
-  transition:left .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s;
+  position:absolute;top:0;left:0;width:58px;height:98px;padding:0;border:0;border-radius:5px;
+  transform-origin:50% 50%;
+  transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--rot,0deg)) translateY(var(--lift,0px));
+  transition:transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s;
   box-shadow:0 2px 6px rgba(0,0,0,.45);
 }
-.fan button:hover{translate:0 -14px}
-.fan button.gone{opacity:0;pointer-events:none;translate:0 -40px}
+/* 카드가 놓인 방향(아치 바깥쪽)으로 들어 올린다 */
+.fan button:hover{--lift:-14px}
+.fan button.gone{opacity:0;pointer-events:none;--lift:-40px}
 .fan.locked button{cursor:default}
-.fan.locked button:hover{translate:none}
+.fan.locked button:hover{--lift:0px}
 
 .back{background:#2b1e14 url(back.svg) center/100% 100% no-repeat;position:relative}
 
@@ -229,7 +231,6 @@ footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:
 @media (max-width:640px){
   .ask{grid-template-columns:1fr}
   .ask .btn{justify-self:start}
-  .fan{height:130px}
   .fan button{width:46px;height:78px}
   .dlg{grid-template-columns:1fr;justify-items:start}
   .dlg .big{width:120px}
@@ -271,7 +272,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.14</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.15</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -642,18 +643,47 @@ function buildFan(){
     b.addEventListener("click",()=>pick(i,b));
     fan.appendChild(b);
   });
-  layoutFan(true);
+  fanMode=fanModeFor();layoutFan(true);
+}
+/* R-25: 덱 펼침 모양 4가지(반타원 아치 → 타원 링 → 물결 → 부채꼴)를 한국 시간 기준 매월 바꾼다.
+   2026년 12월이 아치, 2027년 1월 링, 2월 물결, 3월 부채꼴, 4월 다시 아치 …
+   한 달 안에서는 모양이 바뀌지 않는다. 덱 상자 높이는 가장 높은 모양(링)에 맞춰 늘 같게 둔다 */
+const FAN_MODES=["arch","ring","wave","fan"];
+const fanModeFor=(d=new Date())=>{const [y,m]=kstDate(d).split("-").map(Number);return (((y*12+m)-(2026*12+12))%4+4)%4;};
+let fanMode=0;
+function fanGeom(){
+  const el=fan.firstElementChild, W=fan.clientWidth, cw=el?.offsetWidth||58, ch=el?.offsetHeight||98;
+  const a=(W-cw)/2-ch*.35, bArch=Math.min(a*.62,190), bRing=Math.min(a*.55,150);
+  return {W,cw,ch,a,bArch,bRing,H:Math.round(2*bRing+ch+30)};
+}
+function fanPos(mode,i,n,g){
+  const {W,cw,ch,a,H}=g, cx=W/2;
+  if(mode==="arch"){
+    const b=g.bArch, cy=(H-(b+ch))/2+b+ch/2, th=Math.PI-i/(n-1)*Math.PI;
+    return [cx+a*Math.cos(th), cy-b*Math.sin(th), Math.atan2(Math.cos(th)/a,Math.sin(th)/b)*180/Math.PI];
+  }
+  if(mode==="ring"){
+    const b=g.bRing, th=Math.PI-i/n*2*Math.PI;
+    return [cx+a*Math.cos(th), H/2-b*Math.sin(th), Math.atan2(Math.cos(th)/a,Math.sin(th)/b)*180/Math.PI];
+  }
+  if(mode==="wave"){
+    const pad=cw/2+ch*.4, u=i/(n-1), span=W-2*pad, A=(H-ch)/2*.7, k=2*Math.PI*1.5;
+    return [pad+u*span, H/2+A*Math.sin(k*u), Math.atan2(A*k*Math.cos(k*u),span)*180/Math.PI*.6];
+  }
+  // fan: 카드 아래 먼 점을 축으로 ±8도 펼친 기존 부채꼴
+  const MAX=8, R=ch*3.3, pad=Math.ceil(ch*3.8*Math.sin(MAX*Math.PI/180))+4, step=(W-cw-2*pad)/(n-1);
+  const t=i/(n-1)-.5, ph=t*2*MAX*Math.PI/180;
+  return [pad+i*step+cw/2+R*Math.sin(ph), H/2+R*(1-Math.cos(ph))-12, t*2*MAX];
 }
 function layoutFan(gather){
-  const cards=[...fan.children];const W=fan.clientWidth;const cw=cards[0]?.offsetWidth||58;
-  const ch=cards[0]?.offsetHeight||98, MAXDEG=8;
-  // 회전 중심이 카드 아래 3.8배 지점이라 양 끝 카드가 바깥으로 밀리는 만큼 안쪽으로 들여 놓는다
-  const pad=Math.ceil(ch*3.8*Math.sin(MAXDEG*Math.PI/180))+4;
-  const step=(W-cw-2*pad)/(cards.length-1);
-  cards.forEach((b,i)=>{
-    const t=i/(cards.length-1)-.5;
-    if(gather){b.style.left=(W/2-cw/2)+"px";b.style.transform="rotate(0deg)";}
-    else{b.style.left=(pad+i*step)+"px";b.style.transform=`rotate(${(t*2*MAXDEG).toFixed(2)}deg)`;}
+  const cards=[...fan.children];if(!cards.length)return;
+  const g=fanGeom(), n=cards.length;
+  fan.style.height=g.H+"px";fan.dataset.mode=FAN_MODES[fanMode];
+  cards.forEach((el,i)=>{
+    const [x,y,rot]=gather?[g.W/2,g.H/2,0]:fanPos(FAN_MODES[fanMode],i,n,g);
+    el.style.setProperty("--x",(x-g.cw/2).toFixed(1)+"px");
+    el.style.setProperty("--y",(y-g.ch/2).toFixed(1)+"px");
+    el.style.setProperty("--rot",rot.toFixed(2)+"deg");
   });
   if(gather) requestAnimationFrame(()=>setTimeout(()=>layoutFan(false),reduce()?0:380));
 }
@@ -1108,7 +1138,7 @@ $("#fbForm").addEventListener("submit",e=>{
 });
 
 /* 자동 시험(tests/scoring.test.js)이 쓰는 창구. 화면 동작에는 영향 없음 */
-window.TarotCore={makeShareImage,cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
+window.TarotCore={fanModeFor,setFanMode:m=>{fanMode=FAN_MODES.indexOf(m);layoutFan(false);},FAN_MODES,makeShareImage,cardSVG,cardSlug,ROMAN,RANK_KO,DECK,SPREADS,SUITS,TIPS,summarize,feedbackText,VERSION,josa,isSensitive,SENSITIVE_MSG,kstDate,remainSeconds,remainText,dailyPick,hash,
   shuffleDeck,revFlags:()=>revFlags.slice(),
   forceDeck(spec){ // spec = [[카드id, 역방향여부], ...] 를 덱 맨 앞에 놓는다
     const ids=spec.map(x=>x[0]);
