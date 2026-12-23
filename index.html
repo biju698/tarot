@@ -163,6 +163,8 @@ body{overflow-x:clip}
 .ai-d{font-family:var(--f-ui);font-size:.875rem;color:var(--text);margin:6px 0}
 .ai-box small{font-size:.8125rem;color:var(--muted)}
 .ai-box .btn[disabled]{opacity:.6}
+.ai-text{text-align:left;margin:14px 0 4px;line-height:1.8}
+.ai-text p{margin:0 0 12px}
 .ai-price{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 .ai-price .btn{font-size:.875rem;min-height:44px}
 .ai-price .btn[aria-pressed="true"]{background:var(--brass);color:var(--table)}
@@ -294,7 +296,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.17</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.18</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -827,11 +829,15 @@ function renderReading(){
     <p class="note" id="copyNote">재미로 보는 타로입니다. 결정은 스스로 내리세요.</p></div>
     <div class="ai-box" id="aiBox">
       <p class="ai-t">내 질문에 맞춘 긴 풀이가 필요하신가요?</p>
-      <p class="ai-d">AI가 질문과 뽑은 카드를 함께 읽고 상황에 맞게 풀어 주는 기능을 준비하고 있습니다.</p>
-      <button type="button" class="btn" id="aiBtn">AI 맞춤 풀이 받아 보기 <small>(출시 준비 중)</small></button>
+      ${AI_ENDPOINT?`<p class="ai-d">시범운영 기간 무료 체험입니다(하루 한 번). 풀이를 만들기 위해 질문과 뽑은 카드가 AI 업체(Anthropic, 미국)로 전송되며, 이 사이트는 질문을 저장하지 않습니다.</p>
+      <button type="button" class="btn" id="aiBtn">AI 맞춤 풀이 무료로 받기</button>
+      <p class="ai-d" id="aiStatus" role="status" aria-live="polite"></p>
+      <div class="ai-text" id="aiText" hidden></div>`
+      :`<p class="ai-d">AI가 질문과 뽑은 카드를 함께 읽고 상황에 맞게 풀어 주는 기능을 준비하고 있습니다.</p>
+      <button type="button" class="btn" id="aiBtn">AI 맞춤 풀이 받아 보기 <small>(출시 준비 중)</small></button>`}
       <div id="aiMore" hidden>
-        <p class="ai-d" id="aiMsg">아직 준비 중입니다. 관심 가져 주셔서 고맙습니다. 시범운영 기간에 먼저 무료로 열 예정입니다.</p>
-        <p class="ai-d">정식 출시 때, 한 번 풀이에 얼마면 쓰시겠어요? (선택)</p>
+        ${AI_ENDPOINT?"":`<p class="ai-d" id="aiMsg">아직 준비 중입니다. 관심 가져 주셔서 고맙습니다. 시범운영 기간에 먼저 무료로 열 예정입니다.</p>`}
+        <p class="ai-d">${AI_ENDPOINT?"정식 출시 때, 이런 풀이 한 번에 얼마면 쓰시겠어요? (선택)":"정식 출시 때, 한 번 풀이에 얼마면 쓰시겠어요? (선택)"}</p>
         <div class="ai-price" id="aiPrice">${AI_PRICES.map(v=>`<button type="button" class="btn" data-v="${v}" aria-pressed="false">${v}</button>`).join("")}</div>
         <p class="note" id="aiThanks"></p>
       </div>
@@ -844,6 +850,7 @@ function renderReading(){
   /* R-23: 수요 측정. 질문 글은 보내지 않고 펼침 종류·카드 수만 남긴다. 리딩 한 번에 한 번만 센다 */
   let aiSent=false, priceSent=false;
   $("#aiBtn").addEventListener("click",()=>{
+    if(AI_ENDPOINT){aiTrial(q,cards);return;}
     $("#aiMore").hidden=false;$("#aiBtn").disabled=true;
     if(!aiSent){aiSent=true;track("ai_interest",{spread:spreadKey,has_q:!!q});}
   });
@@ -952,6 +959,36 @@ async function shareImage(p,note){
 /* R-23·R-27: 측정 지점. GA4가 연결돼 있으면(window.gtag) GA4로 보내고, 기록은 늘 window.tarotEvents에도 남긴다(시험·점검용).
    GA4의 dataLayer와 섞이지 않게 이름을 따로 쓴다. 개인정보(질문 글·연락처)는 절대 넣지 않는다 */
 const AI_PRICES=["무료만","1,000원","3,000원","5,000원 이상"];
+/* R-29: AI 풀이 서버 주소. 대표가 Cloudflare에 worker를 배포하면 "https://….workers.dev/reading"을 넣는다. 비어 있으면 수요 측정 버튼(R-23)으로 동작 */
+const AI_ENDPOINT="";
+const AI_WAIT=["카드를 읽고 있습니다.","자리마다 그림을 살피고 있습니다.","거의 다 읽었습니다."];
+async function aiTrial(q,cards){
+  const btn=$("#aiBtn"), st=$("#aiStatus"), box=$("#aiText");
+  btn.disabled=true;box.hidden=true;
+  let k=0;st.textContent=AI_WAIT[0];
+  const tick=setInterval(()=>{k=Math.min(k+1,AI_WAIT.length-1);st.textContent=AI_WAIT[k];},6000);
+  track("ai_trial_start",{spread:spreadKey,has_q:!!q});
+  const ac=new AbortController(), to=setTimeout(()=>ac.abort(),75000);
+  let j=null;
+  try{
+    const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},signal:ac.signal,
+      body:JSON.stringify({spread:spreadKey,q:q||"",cards:cards.map(x=>({id:x.c.id,rev:!!x.rev}))})});
+    j=await r.json().catch(()=>null);
+  }catch(e){j=null;}
+  clearInterval(tick);clearTimeout(to);
+  if(j&&j.ok&&j.text){
+    st.textContent="";box.replaceChildren(...j.text.split(/\n\s*\n/).map(t=>{const p=document.createElement("p");p.textContent=t.trim();return p;}));
+    const n=document.createElement("p");n.className="note";n.textContent="AI가 쓴 풀이입니다. 답은 당신이 정합니다.";box.append(n);
+    box.hidden=false;$("#aiMore").hidden=false;
+    track("ai_trial_done",{spread:spreadKey});
+    return;
+  }
+  const code=j&&j.code||"network";
+  st.textContent=(j&&j.message)||"연결이 불안정합니다. 잠시 뒤 다시 눌러 주세요.";
+  if(code==="limit_global"||code==="limit_ip"){track("ai_trial_limit",{code});return;}
+  track("ai_trial_error",{code});
+  if(code!=="bad_request"&&code!=="declined")btn.disabled=false;
+}
 function track(name,props={}){
   (window.tarotEvents=window.tarotEvents||[]).push({event:name,...props});
   try{window.gtag?.("event",name,props);}catch(e){}
