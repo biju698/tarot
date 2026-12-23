@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>78장의 밤</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="78장 타로 카드로 보는 무료 타로 리딩. 원카드, 과거·현재·미래, 상황·걸림돌·조언 스프레드와 카드 사전.">
+<meta name="description" content="1909년 라이더-웨이트 원판 78장으로 보는 무료 타로 리딩. 답을 정해 주지 않고 길을 묻게 합니다. 원카드, 과거·현재·미래, 상황·걸림돌·조언 스프레드와 카드 사전.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="78장의 밤">
 <meta property="og:title" content="78장의 밤 · 무료 타로 리딩">
-<meta property="og:description" content="질문 하나, 카드 몇 장. 오늘의 카드와 78장 카드 사전까지.">
+<meta property="og:description" content="1909년 원판 카드 78장. 답을 정해 주지 않고, 담담하게 길을 묻게 하는 타로.">
 <meta property="og:url" content="https://biju698.github.io/tarot/">
 <meta property="og:image" content="https://biju698.github.io/tarot/og.png">
 <meta property="og:image:width" content="1200">
@@ -229,6 +229,7 @@ dialog::backdrop{background:rgba(5,10,10,.7)}
 }
 
 
+.foot-voice{font-family:var(--f-body);color:var(--text)}
 footer{padding-block:40px 50px;font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);border-top:1px solid var(--line);margin-top:60px}
 
 /* SVG 카드 앞면 */
@@ -293,7 +294,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.16</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.17</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -313,7 +314,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
     <section id="reading" aria-labelledby="h-read" style="margin-top:56px">
       <h1 id="h-read">마음속 질문 하나,<br>카드 몇 장.</h1>
-      <p class="lede">질문을 정하고 스프레드를 고른 뒤, 부채꼴로 펼쳐진 78장 중에서 끌리는 카드를 직접 뽑으세요. 뽑은 카드는 자리마다 의미가 다르게 읽힙니다.</p>
+      <p class="lede">1909년 원판 그대로의 카드 78장이 테이블에 놓여 있습니다. 이 테이블은 답을 대신 정해 주지 않습니다. 질문 하나를 정하고 끌리는 카드를 직접 뽑으세요. 카드는 자리마다 다르게 읽히고, 어느 길로 갈지는 당신이 묻고 정합니다.</p>
 
       <form class="ask" id="askForm" autocomplete="off">
         <div class="field">
@@ -361,6 +362,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
   </main>
 
   <footer>
+    <span class="foot-voice">78장의 밤은 1909년 카드를 지키며 담담하게 길을 묻게 하는 테이블입니다.</span><br>
     타로 리딩은 재미와 자기 성찰을 위한 콘텐츠입니다. 건강·법률·투자 등 중요한 결정은 전문가와 상의하세요.<br>
     해석은 라이더-웨이트 전통의 현대적 풀이를 기준으로 짧게 줄였습니다. 리더와 학파에 따라 다르게 읽을 수 있습니다.<br>
     카드 그림: 파멜라 콜먼 스미스, 라이더-웨이트 타로 1909년 원판(저작권 만료, Wikimedia Commons 스캔). 금테·뒷면 도안은 이 사이트를 위해 새로 그렸습니다.<br>
@@ -929,7 +931,7 @@ async function makeShareImage(o){
       y+=14;
     }
     ctx.fillStyle="#8d7746";ctx.font=`500 24px ${UI}`;
-    ctx.fillText(`재미로 보는 타로 · ${shareHost()||"78장의 밤"}`,540,SHARE_H-70);
+    ctx.fillText(`1909년 카드 · 답은 당신이 정합니다 · ${shareHost()||"78장의 밤"}`,540,SHARE_H-70);
     return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
   }catch(e){return null;}
 }
