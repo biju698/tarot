@@ -190,7 +190,7 @@ dialog::backdrop{background:rgba(5,10,10,.7)}
 .dlg dl{margin:12px 0 0}
 .dlg dt{font-family:var(--f-ui);font-size:.8125rem;letter-spacing:.1em;color:var(--brass);margin-top:12px}
 .dlg dd{margin:2px 0 0}
-.ori{display:flow-root}
+.ori-row{display:flow-root}
 .mini{float:left;width:44px;margin:2px 12px 4px 0}
 .mini svg{display:block;width:100%;height:auto}
 .dlg-close{position:absolute;top:4px;right:4px;background:none;border:0;color:var(--muted);font-size:1.6rem;line-height:1;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
@@ -295,7 +295,7 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
 
 <div class="wrap">
   <header class="top">
-    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.22</span></small></div>
+    <div class="brand">78장의 밤<small>TAROT · 검수판 <span id="ver">v0.23</span></small></div>
     <nav class="top"><a href="#today">오늘의 카드</a><a href="#reading">리딩</a><a href="#library">카드 사전</a><button type="button" class="nav-fb" id="fbOpen">의견 보내기</button></nav>
   </header>
 
@@ -379,8 +379,8 @@ nav.top .nav-fb:focus-visible,footer .fb-mini:focus-visible{outline:2px solid va
       <div class="en" id="dlgEn"></div>
       <dl>
         <dt>키워드</dt><dd id="dlgKw"></dd>
-        <dt>정방향</dt><dd class="ori"><span class="mini" id="dlgUpImg"></span><span id="dlgUp"></span></dd>
-        <dt>역방향</dt><dd class="ori"><span class="mini" id="dlgRevImg"></span><span id="dlgRev"></span></dd>
+        <dt>정방향</dt><dd class="ori-row"><span class="mini" id="dlgUpImg"></span><span id="dlgUp"></span></dd>
+        <dt>역방향</dt><dd class="ori-row"><span class="mini" id="dlgRevImg"></span><span id="dlgRev"></span></dd>
       </dl>
       <a class="btn fb-mini" id="dlgPage" href="card/">카드 자세히 보기</a>
       <button type="button" class="btn fb-mini" id="dlgFeedback">이 카드에 의견 보내기</button>
