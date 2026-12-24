@@ -59,9 +59,15 @@ body{color:var(--text);font-family:var(--f-body);line-height:1.7;word-break:keep
 a{color:var(--brass)}
 .logo{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-family:var(--f-display);font-size:1.35rem;color:var(--brass);text-decoration:none}
 .brand-mark{width:1.15em;height:1.15em;margin-right:.35em}
-nav.crumb{padding-top:2px!important}
-nav.crumb{font-family:var(--f-ui);font-size:.875rem;padding:14px 0;color:var(--muted)}
+nav.crumb{font-family:var(--f-ui);font-size:.875rem;padding:2px 0 10px;color:var(--muted)}
+nav.crumb ol{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+nav.crumb li{display:flex;align-items:center;min-height:44px;flex:none}
+nav.crumb li:last-child{flex:0 1 auto;min-width:0}
+nav.crumb li+li::before{content:"›";margin:0 6px;flex:none}
 nav.crumb a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav.crumb a:hover{text-decoration:underline}
+nav.crumb [aria-current]{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h3[id]{scroll-margin-top:16px}
 h1{font-family:var(--f-display);color:var(--brass);font-size:1.9rem;line-height:1.3;margin:.2em 0 .1em}
 .en{font-family:var(--f-ui);color:var(--muted);font-size:.875rem;letter-spacing:.04em}
 .hero{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:28px;align-items:start;margin-top:18px}
@@ -105,24 +111,25 @@ h3{font-family:var(--f-display);color:var(--brass);margin:26px 0 8px}
 .an .nv-en{font-family:var(--f-ui);font-size:4.6px;letter-spacing:.08em;fill:#7a5a26}
 .an .nv-v{fill:none;stroke:#9a7233;stroke-width:1}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"타로이모","item":"https://www.taroimo.co.kr/"},{"@type":"ListItem","position":2,"name":"카드 78장 뜻","item":"https://www.taroimo.co.kr/card/"}]}</script>
 </head>
 <body>
 <div class="wrap">
 <a class="logo" href="../" aria-label="타로이모 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="none" stroke="#c8a55a" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter" d="M45 9 H9 V45 H45 M9 27.0 H41"/><path fill="none" stroke="#c8a55a" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter" d="M55 9 H91 V27.0 H55 V45 H91"/><circle cx="27.0" cy="73.0" r="18.0" fill="none" stroke="#c8a55a" stroke-width="9"/><rect x="55" y="55" width="36" height="36" fill="none" stroke="#c8a55a" stroke-width="9"/><path d="M27 65.5 C21 72.5 22 77.5 27 80.5 C32 77.5 33 72.5 27 65.5 Z" fill="#e0703a"/></svg>타로이모</a>
-<nav class="crumb" aria-label="위치"><a href="../">타로이모</a> › 카드 78장 뜻</nav>
+<nav class="crumb" aria-label="이동 경로"><ol><li><a href="../">타로이모</a></li><li><span aria-current="page">카드 78장 뜻</span></li></ol></nav>
 <main>
 <h1>타로 카드 78장 뜻</h1>
 <p>1909년 원판 그대로의 카드 78장입니다. 카드를 누르면 키워드, 정방향·역방향 뜻, 그림 설명을 볼 수 있습니다. 뜻은 답이 아니라, 당신이 길을 묻는 데 쓰는 실마리입니다.</p>
 <p class="note">해석은 라이더-웨이트 전통의 현대적 풀이를 기준으로 짧게 줄였습니다. 리더와 학파에 따라 다르게 읽을 수 있습니다.</p>
-<h3>메이저 아르카나 22장</h3>
+<h3 id="major">메이저 아르카나 22장</h3>
 <ul class="grid"><li><a href="the-fool.html">바보<small>시작 · 자유 · 모험</small></a></li><li><a href="the-magician.html">마법사<small>의지 · 실행 · 재능</small></a></li><li><a href="the-high-priestess.html">여사제<small>직관 · 비밀 · 내면</small></a></li><li><a href="the-empress.html">여황제<small>풍요 · 돌봄 · 창조</small></a></li><li><a href="the-emperor.html">황제<small>질서 · 권위 · 구조</small></a></li><li><a href="the-hierophant.html">교황<small>전통 · 가르침 · 신념</small></a></li><li><a href="the-lovers.html">연인<small>사랑 · 선택 · 조화</small></a></li><li><a href="the-chariot.html">전차<small>전진 · 의지 · 승리</small></a></li><li><a href="strength.html">힘<small>인내 · 용기 · 부드러운 통제</small></a></li><li><a href="the-hermit.html">은둔자<small>성찰 · 고독 · 탐구</small></a></li><li><a href="wheel-of-fortune.html">운명의 수레바퀴<small>전환 · 흐름 · 기회</small></a></li><li><a href="justice.html">정의<small>공정 · 균형 · 결과</small></a></li><li><a href="the-hanged-man.html">매달린 사람<small>멈춤 · 관점 전환 · 내려놓음</small></a></li><li><a href="death.html">죽음<small>끝 · 변화 · 재탄생</small></a></li><li><a href="temperance.html">절제<small>조화 · 중용 · 치유</small></a></li><li><a href="the-devil.html">악마<small>집착 · 유혹 · 속박</small></a></li><li><a href="the-tower.html">탑<small>붕괴 · 충격 · 각성</small></a></li><li><a href="the-star.html">별<small>희망 · 회복 · 영감</small></a></li><li><a href="the-moon.html">달<small>불안 · 환상 · 무의식</small></a></li><li><a href="the-sun.html">태양<small>성공 · 활력 · 명확함</small></a></li><li><a href="judgement.html">심판<small>부름 · 재평가 · 부활</small></a></li><li><a href="the-world.html">세계<small>완성 · 통합 · 성취</small></a></li></ul>
-<h3>완드 (불) 14장</h3>
+<h3 id="wands">완드 (불) 14장</h3>
 <ul class="grid"><li><a href="ace-of-wands.html">완드 에이스<small>시작 · 불꽃 · 영감</small></a></li><li><a href="two-of-wands.html">완드 2<small>계획 · 전망 · 결정</small></a></li><li><a href="three-of-wands.html">완드 3<small>확장 · 기다림 · 기회</small></a></li><li><a href="four-of-wands.html">완드 4<small>축하 · 안정 · 귀환</small></a></li><li><a href="five-of-wands.html">완드 5<small>경쟁 · 마찰 · 논쟁</small></a></li><li><a href="six-of-wands.html">완드 6<small>승리 · 인정 · 자신감</small></a></li><li><a href="seven-of-wands.html">완드 7<small>방어 · 소신 · 버팀</small></a></li><li><a href="eight-of-wands.html">완드 8<small>속도 · 소식 · 진행</small></a></li><li><a href="nine-of-wands.html">완드 9<small>인내 · 경계 · 마지막 고비</small></a></li><li><a href="ten-of-wands.html">완드 10<small>과부하 · 책임 · 부담</small></a></li><li><a href="page-of-wands.html">완드 시종<small>호기심 · 새 아이디어 · 열정적인 소식</small></a></li><li><a href="knight-of-wands.html">완드 기사<small>돌진 · 모험 · 추진력</small></a></li><li><a href="queen-of-wands.html">완드 여왕<small>자신감 · 따뜻한 카리스마 · 매력</small></a></li><li><a href="king-of-wands.html">완드 왕<small>비전 · 리더십 · 결단</small></a></li></ul>
-<h3>컵 (물) 14장</h3>
+<h3 id="cups">컵 (물) 14장</h3>
 <ul class="grid"><li><a href="ace-of-cups.html">컵 에이스<small>새 감정 · 사랑 · 충만</small></a></li><li><a href="two-of-cups.html">컵 2<small>결합 · 교감 · 파트너십</small></a></li><li><a href="three-of-cups.html">컵 3<small>우정 · 축하 · 모임</small></a></li><li><a href="four-of-cups.html">컵 4<small>권태 · 무관심 · 놓친 제안</small></a></li><li><a href="five-of-cups.html">컵 5<small>상실 · 아쉬움 · 후회</small></a></li><li><a href="six-of-cups.html">컵 6<small>추억 · 순수 · 옛 인연</small></a></li><li><a href="seven-of-cups.html">컵 7<small>환상 · 선택지 · 공상</small></a></li><li><a href="eight-of-cups.html">컵 8<small>떠남 · 전환 · 더 깊은 의미</small></a></li><li><a href="nine-of-cups.html">컵 9<small>만족 · 소원 성취 · 여유</small></a></li><li><a href="ten-of-cups.html">컵 10<small>행복 · 가정 · 정서적 완성</small></a></li><li><a href="page-of-cups.html">컵 시종<small>감수성 · 좋은 소식 · 설렘</small></a></li><li><a href="knight-of-cups.html">컵 기사<small>로맨스 · 제안 · 이상</small></a></li><li><a href="queen-of-cups.html">컵 여왕<small>공감 · 배려 · 직관</small></a></li><li><a href="king-of-cups.html">컵 왕<small>감정 조절 · 너그러움 · 균형</small></a></li></ul>
-<h3>소드 (공기) 14장</h3>
+<h3 id="swords">소드 (공기) 14장</h3>
 <ul class="grid"><li><a href="ace-of-swords.html">소드 에이스<small>명료함 · 진실 · 돌파구</small></a></li><li><a href="two-of-swords.html">소드 2<small>교착 · 회피 · 갈림길</small></a></li><li><a href="three-of-swords.html">소드 3<small>상처 · 이별 · 아픈 진실</small></a></li><li><a href="four-of-swords.html">소드 4<small>휴식 · 회복 · 재정비</small></a></li><li><a href="five-of-swords.html">소드 5<small>패배 · 갈등 · 상처뿐인 승리</small></a></li><li><a href="six-of-swords.html">소드 6<small>이동 · 전환 · 벗어남</small></a></li><li><a href="seven-of-swords.html">소드 7<small>전략 · 은밀함 · 꾀</small></a></li><li><a href="eight-of-swords.html">소드 8<small>구속 · 무력감 · 스스로 만든 한계</small></a></li><li><a href="nine-of-swords.html">소드 9<small>불안 · 걱정 · 잠 못 드는 밤</small></a></li><li><a href="ten-of-swords.html">소드 10<small>바닥 · 끝 · 전환점</small></a></li><li><a href="page-of-swords.html">소드 시종<small>호기심 · 정보 · 관찰</small></a></li><li><a href="knight-of-swords.html">소드 기사<small>빠른 행동 · 직설 · 돌진</small></a></li><li><a href="queen-of-swords.html">소드 여왕<small>독립 · 명확함 · 경험</small></a></li><li><a href="king-of-swords.html">소드 왕<small>논리 · 권위 · 공정한 판단</small></a></li></ul>
-<h3>펜타클 (흙) 14장</h3>
+<h3 id="pentacles">펜타클 (흙) 14장</h3>
 <ul class="grid"><li><a href="ace-of-pentacles.html">펜타클 에이스<small>기회 · 재물 · 새 출발</small></a></li><li><a href="two-of-pentacles.html">펜타클 2<small>균형 · 저글링 · 유연함</small></a></li><li><a href="three-of-pentacles.html">펜타클 3<small>협업 · 기술 · 인정</small></a></li><li><a href="four-of-pentacles.html">펜타클 4<small>보존 · 절약 · 안정</small></a></li><li><a href="five-of-pentacles.html">펜타클 5<small>결핍 · 어려움 · 소외</small></a></li><li><a href="six-of-pentacles.html">펜타클 6<small>나눔 · 지원 · 주고받음</small></a></li><li><a href="seven-of-pentacles.html">펜타클 7<small>인내 · 중간 점검 · 꾸준함</small></a></li><li><a href="eight-of-pentacles.html">펜타클 8<small>숙련 · 성실 · 기술 연마</small></a></li><li><a href="nine-of-pentacles.html">펜타클 9<small>자립 · 풍요 · 여유</small></a></li><li><a href="ten-of-pentacles.html">펜타클 10<small>유산 · 장기 안정 · 가족</small></a></li><li><a href="page-of-pentacles.html">펜타클 시종<small>배움 · 계획 · 성실한 시작</small></a></li><li><a href="knight-of-pentacles.html">펜타클 기사<small>꾸준함 · 책임감 · 신뢰</small></a></li><li><a href="queen-of-pentacles.html">펜타클 여왕<small>실용적 돌봄 · 살림 · 풍족함</small></a></li><li><a href="king-of-pentacles.html">펜타클 왕<small>부 · 안정 · 사업 수완</small></a></li></ul>
 <div class="cta"><a class="btn main" href="../#reading">카드 직접 뽑아 보기</a></div>
 </main>

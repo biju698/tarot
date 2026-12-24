@@ -59,9 +59,15 @@ body{color:var(--text);font-family:var(--f-body);line-height:1.7;word-break:keep
 a{color:var(--brass)}
 .logo{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-family:var(--f-display);font-size:1.35rem;color:var(--brass);text-decoration:none}
 .brand-mark{width:1.15em;height:1.15em;margin-right:.35em}
-nav.crumb{padding-top:2px!important}
-nav.crumb{font-family:var(--f-ui);font-size:.875rem;padding:14px 0;color:var(--muted)}
+nav.crumb{font-family:var(--f-ui);font-size:.875rem;padding:2px 0 10px;color:var(--muted)}
+nav.crumb ol{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+nav.crumb li{display:flex;align-items:center;min-height:44px;flex:none}
+nav.crumb li:last-child{flex:0 1 auto;min-width:0}
+nav.crumb li+li::before{content:"›";margin:0 6px;flex:none}
 nav.crumb a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav.crumb a:hover{text-decoration:underline}
+nav.crumb [aria-current]{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h3[id]{scroll-margin-top:16px}
 h1{font-family:var(--f-display);color:var(--brass);font-size:1.9rem;line-height:1.3;margin:.2em 0 .1em}
 .en{font-family:var(--f-ui);color:var(--muted);font-size:.875rem;letter-spacing:.04em}
 .hero{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:28px;align-items:start;margin-top:18px}
@@ -111,11 +117,12 @@ h3{font-family:var(--f-display);color:var(--brass);margin:26px 0 8px}
 .figs figcaption{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);margin-top:6px}
 .article hr{border:0;border-top:1px solid var(--line);margin:28px 0}.article ol,.article ul{padding-left:1.4em}.article li{margin:.3em 0}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"1909년 원판 타로, 그림에서 무엇을 봐야 할까 — 그림 읽는 다섯 가지 눈","description":"타로 카드 뜻을 외우기 전에 그림을 먼저 보세요. 1909년 원판 그림에서 색·손·시선·배경·개수, 다섯 가지를 읽는 법을 카드 그림과 함께 정리했습니다.","inLanguage":"ko","mainEntityOfPage":"https://www.taroimo.co.kr/read/picture-five-eyes.html","image":"https://www.taroimo.co.kr/read/img/fool.jpg","publisher":{"@type":"Organization","name":"타로이모"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"타로이모","item":"https://www.taroimo.co.kr/"},{"@type":"ListItem","position":2,"name":"읽을거리","item":"https://www.taroimo.co.kr/read/"},{"@type":"ListItem","position":3,"name":"1909년 원판 타로, 그림에서 무엇을 봐야 할까 — 그림 읽는 다섯 가지 눈","item":"https://www.taroimo.co.kr/read/picture-five-eyes.html"}]}</script>
 </head>
 <body>
 <div class="wrap">
 <a class="logo" href="../" aria-label="타로이모 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="none" stroke="#c8a55a" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter" d="M45 9 H9 V45 H45 M9 27.0 H41"/><path fill="none" stroke="#c8a55a" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter" d="M55 9 H91 V27.0 H55 V45 H91"/><circle cx="27.0" cy="73.0" r="18.0" fill="none" stroke="#c8a55a" stroke-width="9"/><rect x="55" y="55" width="36" height="36" fill="none" stroke="#c8a55a" stroke-width="9"/><path d="M27 65.5 C21 72.5 22 77.5 27 80.5 C32 77.5 33 72.5 27 65.5 Z" fill="#e0703a"/></svg>타로이모</a>
-<nav class="crumb" aria-label="위치"><a href="../">타로이모</a> › <a href="./">읽을거리</a></nav>
+<nav class="crumb" aria-label="이동 경로"><ol><li><a href="../">타로이모</a></li><li><a href="./">읽을거리</a></li><li><span aria-current="page">1909년 원판 타로, 그림에서 무엇을 봐야 할까 — 그림 읽는 다섯 가지 눈</span></li></ol></nav>
 <main class="article">
 <h1>1909년 원판 타로, 그림에서 무엇을 봐야 할까 — 그림 읽는 다섯 가지 눈</h1>
 <p>카드 뜻을 열심히 외웠는데, 막상 카드를 펼치면 말이 나오지 않는 때가 있습니다. &quot;탑은 무너짐, 별은 희망.&quot; 뜻은 한 줄인데, 내 앞의 질문은 한 줄이 아니기 때문입니다.</p>
