@@ -15,10 +15,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10201f">
-<!-- GA4 START (R-27) 측정 ID(G-로 시작)를 받으면 아래 GA_ID에만 넣는다. 비어 있으면 아무것도 불러오지 않는다. 카드 페이지는 build-cards.js가 이 묶음을 그대로 복사한다 -->
+<!-- GA4 START (R-27) 측정 ID(G-로 시작)를 받으면 아래 GA_ID에만 넣는다. 비어 있거나 실제 주소가 아니면(시험·미리보기) 아무것도 불러오지 않는다. 카드 페이지는 build-cards.js가 이 묶음을 그대로 복사한다 -->
 <script>
-window.GA_ID="";
-if(/^G-[A-Z0-9]+$/.test(window.GA_ID)){
+window.GA_ID="G-E2Z5CVVZ7D";
+if(/^G-[A-Z0-9]+$/.test(window.GA_ID)&&location.hostname==="www.taroimo.co.kr"){
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
   gtag("js",new Date());gtag("config",window.GA_ID,{anonymize_ip:true});
   var ga=document.createElement("script");ga.async=true;ga.src="https://www.googletagmanager.com/gtag/js?id="+window.GA_ID;document.head.appendChild(ga);
