@@ -26,6 +26,7 @@ if(/^G-[A-Z0-9]+$/.test(window.GA_ID)&&location.hostname==="www.taroimo.co.kr"){
 }
 </script>
 <!-- GA4 END -->
+<link rel="alternate" type="application/rss+xml" title="타로이모 읽을거리" href="https://www.taroimo.co.kr/rss.xml">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +69,6 @@ nav.crumb li+li::before{content:"›";margin:0 6px;flex:none}
 nav.crumb a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 nav.crumb a:hover{text-decoration:underline}
 nav.crumb [aria-current]{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-h3[id]{scroll-margin-top:16px}
 h1{font-family:var(--f-display);color:var(--brass);font-size:1.9rem;line-height:1.3;margin:.2em 0 .1em}
 .en{font-family:var(--f-ui);color:var(--muted);font-size:.875rem;letter-spacing:.04em}
 .hero{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:28px;align-items:start;margin-top:18px}
@@ -94,6 +94,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-fa
 .grid a{display:block;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);font-family:var(--f-ui);font-size:.9rem}
 .grid a small{display:block;color:var(--muted);font-size:.8125rem}
 h3{font-family:var(--f-display);color:var(--brass);margin:26px 0 8px}
+.grp{font-size:1.17rem;margin:26px 0 8px;scroll-margin-top:16px}
+.orig{margin:0 0 10px;max-width:200px}.orig img{display:block;width:100%;height:auto;border-radius:6px}
+.orig figcaption{font-family:var(--f-ui);font-size:.8125rem;color:var(--muted);margin-top:6px}
+.rel{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 @media (max-width:600px){.hero{grid-template-columns:1fr}.hero .big{max-width:220px;margin:0 auto}.two{grid-template-columns:1fr}h1{font-size:1.6rem}}
 .cs .p{fill:var(--paper)}
 .cs .p2{fill:var(--paper-2)}
